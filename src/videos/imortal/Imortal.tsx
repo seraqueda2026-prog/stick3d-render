@@ -105,8 +105,26 @@ export const ShotView: React.FC<{ id: number; kit: Kit; alpha: number; w?: numbe
   </AbsoluteFill>
 );
 
+const ThumbTitle: React.FC<{ size: number; top: number }> = ({ size, top }) => (
+  <div style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: size, lineHeight: 1.0, color: "#ffd23a",
+    WebkitTextStroke: `${Math.round(size * 0.16)}px #241726`, paintOrder: "stroke fill", textShadow: `0 ${Math.round(size * 0.09)}px 0 rgba(36,23,38,.55)` }}>
+    <div style={{ color: "#ffffff" }}>E SE VOCÊ FOSSE</div><div>IMORTAL?</div>
+  </div>
+);
+/** horizontal cover 1280x720: the dying-sun shot, wide */
+export const ImortalThumbH: React.FC = () => {
+  const kit = useKit();
+  if (!kit) return null;
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <ShotView id={9} kit={kit} alpha={1} w={1280} h={720} />
+      <ThumbTitle size={92} top={40} />
+    </AbsoluteFill>
+  );
+};
 export const ImortalShort: React.FC = () => {
   const f = useCurrentFrame();
+  const thumb = !!(getInputProps() as { thumb?: boolean }).thumb;
   const kit = useKit();
   if (!kit) return null;
   const flash = f >= FLASH_AT && f < FLASH_AT + 4 ? [1, 0.75, 0.45, 0.2][f - FLASH_AT] : 0;
@@ -115,7 +133,7 @@ export const ImortalShort: React.FC = () => {
       {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} kit={kit} alpha={l.alpha} />)}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
       {f > TOTAL - 16 && <AbsoluteFill style={{ background: "#000000", opacity: Math.min(1, (f - (TOTAL - 16)) / 14) }} />}
-      <Captions />
+      {thumb ? <ThumbTitle size={118} top={150} /> : <Captions />}
     </AbsoluteFill>
   );
 };
