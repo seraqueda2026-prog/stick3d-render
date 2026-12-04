@@ -49,12 +49,15 @@ jobs:
     needs: render
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
       - uses: actions/download-artifact@v4
         with: { pattern: "part-*", path: parts, merge-multiple: true }
       - run: |
-          sudo apt-get install -y -qq ffmpeg > /dev/null
           ls parts | sort | sed "s|^|file '$PWD/parts/|; s|$|'|" > list.txt
-          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy video.mp4
-          ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4
+          npx remotion ffmpeg -v error -f concat -safe 0 -i list.txt -c copy video.mp4
+          npx remotion ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4
       - uses: actions/upload-artifact@v4
         with: { name: video, path: video.mp4, retention-days: 7 }
