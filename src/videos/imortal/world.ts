@@ -25,7 +25,7 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   g.putImageData(im, 0, 0);
 });
 /** per-shot sun (camera-relative az/el overrides): the room has no ceiling, so its sun stays high */
-const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 3: { az: 60, el: 62 }, 4: { az: 40, el: 14 }, 5: { az: 35, el: 38 }, 8: { az: 100, el: 75 } };
+const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 3: { az: 60, el: 62 }, 4: { az: 40, el: 14 }, 5: { az: 35, el: 38 }, 8: { az: 100, el: 75 }, 11: { az: 60, el: 50 }, 12: { az: 50, el: 38 }, 13: { az: 50, el: 38 }, 15: { az: 50, el: 38 }, 16: { az: 50, el: 38 } };
 
 const asphalt = () => ctex("asphaltHD", 1024, 1024, (g, r) => {
   g.fillStyle = "#5a5d6e"; g.fillRect(0, 0, 1024, 1024);

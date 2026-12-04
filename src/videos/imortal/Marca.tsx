@@ -28,7 +28,7 @@ export const MarcaBanner: React.FC = () => {
     <AbsoluteFill style={{ background: "#000" }}>
       <ShotView id={11 + c} kit={kit} alpha={1} w={2560} h={1440} dof={{ cInf: 3, focus: [PARK[0], 1.1, PARK[2]] }} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
-        <div style={{ marginTop: 10 }}><Title lines={CANAIS[c].nome} size={140} /></div>
+        <div style={{ marginTop: 10 }}><Title lines={CANAIS[c].nome} size={112} /></div>
       </AbsoluteFill>
     </AbsoluteFill>
   );

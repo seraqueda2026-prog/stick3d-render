@@ -446,7 +446,7 @@ const space = (f: number, t: number, cam: CamInfo, out: Stage) => {
 
 const banner = (_f: number, t: number, cam: CamInfo, out: Stage) => {
   const [x, , z] = PARK;
-  const row: [Who, number, Expr, number?][] = [[W_TUTA, -3.55, "grin"], [W_PIPA, -2.75, "smile"], [W_DADO, -1.85, "grin", 0.6], [W_MAE, 1.85, "smile"], [W_BETO, 2.75, "grin"], [W_VO, 3.55, "smile"]];
+  const row: [Who, number, Expr, number?][] = [[W_TUTA, -3.6, "grin"], [W_PIPA, -2.9, "smile"], [W_DADO, -2.15, "grin", 0.6], [W_MAE, 2.15, "smile"], [W_BETO, 2.9, "grin"], [W_VO, 3.6, "smile"]];
   for (const [w, dx, e, wv] of row) put(cam, out, w, x + dx, z + Math.abs(dx) * 0.08, t, { expr: e, blink: 0, wave: wv, look: dx < 0 ? 0.35 : -0.35 });
 };
 const profile = (_f: number, t: number, cam: CamInfo, out: Stage) => {

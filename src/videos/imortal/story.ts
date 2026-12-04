@@ -118,7 +118,7 @@ const S9a = (f: number) => dolly([sx + 1.6, sy + 0.3, sz - 4.2], [sx - 0.4, sy +
 const S10a = (f: number): Shot => { const u = glide((f - 1506) / 249); return { pos: [sx + 0.25 + 1.5 * u, sy + 1.4 + 1.2 * u, sz - 1.9 - 14 * u], look: [sx, sy + 1.3, sz], fov: 40, roll: 0.05 * Math.sin(f / 60) }; };
 
 const BAN = (): Shot => ({ pos: [px, 1.15, pz - 13.5], look: [px, 1.12, pz], fov: 29 });
-const PRO = (): Shot => ({ pos: [px + 0.1, 1.6, pz - 1.3], look: [px, 1.52, pz], fov: 40 });
+const PRO = (): Shot => ({ pos: [px + 0.1, 1.62, pz - 1.5], look: [px, 1.56, pz], fov: 40 });
 export const CAMS: Record<number, Key[]> = {
   11: [{ f: 0, s: BAN }], 12: [{ f: 0, s: BAN }], 13: [{ f: 0, s: BAN }], 14: [{ f: 0, s: PRO }], 15: [{ f: 0, s: PRO }], 16: [{ f: 0, s: PRO }],
   1: [{ f: 0, s: S1a }, { f: 59, cut: true, s: S1b }],
