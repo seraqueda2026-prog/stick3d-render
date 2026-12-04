@@ -5,12 +5,15 @@ import { VidaShort, VIDA_FRAMES } from "./videos/vida/Bridge";
 import { ForcaShort, FORCA_FRAMES } from "./videos/forca/Forca";
 import { ElencoSheet } from "./videos/forca/Elenco";
 import { ImortalShort, IMORTAL_FRAMES, ImortalThumbH } from "./videos/imortal/Imortal";
+import { CraqueShort, CRAQUE_FRAMES, CraqueThumbH } from "./videos/craque/Craque";
 import { MarcaBanner, MarcaPerfil, MarcaAgua } from "./videos/imortal/Marca";
 export const RemotionRoot: React.FC = () => (<>
   <Composition id="VidaCartoon" component={VidaShort} durationInFrames={VIDA_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ForcaCartoon" component={ForcaShort} durationInFrames={FORCA_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ForcaElenco" component={ElencoSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ImortalCartoon" component={ImortalShort} durationInFrames={IMORTAL_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CraqueCartoon" component={CraqueShort} durationInFrames={CRAQUE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="CraqueThumbH" component={CraqueThumbH} durationInFrames={CRAQUE_FRAMES} fps={30} width={1280} height={720} />
   <Composition id="MarcaBanner" component={MarcaBanner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaPerfil" component={MarcaPerfil} durationInFrames={1} fps={30} width={800} height={800} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaAgua" component={MarcaAgua} durationInFrames={1} fps={30} width={600} height={600} defaultProps={{ canal: 0 }} />
