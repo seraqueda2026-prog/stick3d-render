@@ -42,7 +42,7 @@ jobs:
       - name: render chunk ${{ matrix.i }} (${{ matrix.range }})
         env: { COMP: "${{ inputs.composition }}", PROPS: "${{ inputs.props }}", SCALE: "${{ inputs.scale }}", RANGE: "${{ matrix.range }}", IDX: "${{ matrix.i }}" }
         run: |
-          npx remotion render "$COMP" "out/part_$(printf %02d $IDX).mp4" --frames="$RANGE" --gl=swangle --concurrency=1 --muted --scale="$SCALE" --props="$PROPS" --crf=16
+          npx remotion render "$COMP" "out/part_$(printf %02d $IDX).mp4" --frames="$RANGE" --gl=swangle --concurrency=1 --muted --scale="$SCALE" --props="$PROPS" --crf=16 --timeout=900000
       - uses: actions/upload-artifact@v4
         with: { name: "part-${{ matrix.i }}", path: out/*.mp4, retention-days: 3 }
   join:
