@@ -1,0 +1,60 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      composition: { description: "id da composicao", default: "VidaCartoon" }
+      first:       { description: "primeiro quadro", default: "0" }
+      last:        { description: "ultimo quadro", default: "299" }
+      chunks:      { description: "pedacos em paralelo (max 20)", default: "20" }
+      props:       { description: "inputProps JSON", default: '{"post":{"dpr":0.6666666666666666,"msaa":2}}' }
+      scale:       { description: "escala", default: "0.6666666666666666" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env: { FIRST: "${{ inputs.first }}", LAST: "${{ inputs.last }}", CHUNKS: "${{ inputs.chunks }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, json
+          a, b, n = int(os.environ["FIRST"]), int(os.environ["LAST"]), max(1, min(20, int(os.environ["CHUNKS"])))
+          tot = b - a + 1; n = min(n, tot); step = -(-tot // n); out = []
+          for i in range(n):
+              s = a + i * step; e = min(b, s + step - 1)
+              if s <= e: out.append({"i": i, "range": f"{s}-{e}"})
+          print("matrix=" + json.dumps({"include": out}))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation fonts-noto-color-emoji fonts-dejavu-core > /dev/null
+      - run: npm ci --no-audit --no-fund
+      - name: render chunk ${{ matrix.i }} (${{ matrix.range }})
+        env: { COMP: "${{ inputs.composition }}", PROPS: "${{ inputs.props }}", SCALE: "${{ inputs.scale }}", RANGE: "${{ matrix.range }}", IDX: "${{ matrix.i }}" }
+        run: |
+          npx remotion render "$COMP" "out/part_$(printf %02d $IDX).mp4" --frames="$RANGE" --gl=swangle --concurrency=1 --muted --scale="$SCALE" --props="$PROPS" --crf=16
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.i }}", path: out/*.mp4, retention-days: 3 }
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part-*", path: parts, merge-multiple: true }
+      - run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          ls parts | sort | sed "s|^|file '$PWD/parts/|; s|$|'|" > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy video.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: video.mp4, retention-days: 7 }

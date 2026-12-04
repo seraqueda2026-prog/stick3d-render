@@ -1,0 +1,17 @@
+// usage: node stills.mjs <projDir> <outDir> <frame,frame,...> [dpr]
+import { bundle } from "@remotion/bundler";
+import { renderStill, selectComposition } from "@remotion/renderer";
+import fs from "node:fs"; import path from "node:path";
+const [proj, out, list, dpr = "0.5"] = process.argv.slice(2);
+fs.mkdirSync(out, { recursive: true });
+const pw = fs.readdirSync("/opt/pw-browsers").filter((d) => /^chromium_headless_shell-\d+/.test(d)).map((d) => { const b = `/opt/pw-browsers/${d}`; const s = fs.readdirSync(b).find((x) => x.startsWith("chrome-headless-shell")); return `${b}/${s}/chrome-headless-shell`; })[0];
+const chromiumOptions = { gl: "swangle" };
+const serveUrl = await bundle({ entryPoint: path.join(proj, "src/index.ts") });
+const inputProps = { post: { dpr: Number(dpr), ...(process.env.MSAA ? { msaa: Number(process.env.MSAA) } : {}) } };
+const composition = await selectComposition({ serveUrl, id: "VidaCartoon", browserExecutable: pw, chromiumOptions, inputProps });
+const onBrowserLog = (l) => { if (l.type === "error") console.log("[err]", l.text.slice(0, 300)); };
+for (const fr of list.split(",").map(Number)) {
+  const t0 = Date.now();
+  await renderStill({ serveUrl, composition, frame: fr, output: path.join(out, `f${String(fr).padStart(4, "0")}.jpg`), imageFormat: "jpeg", jpegQuality: 85, scale: Number(dpr), browserExecutable: pw, chromiumOptions, inputProps, timeoutInMilliseconds: 240000, onBrowserLog });
+  console.log("still", fr, ((Date.now() - t0) / 1000).toFixed(1) + "s");
+}
