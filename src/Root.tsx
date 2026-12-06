@@ -7,6 +7,7 @@ import { ElencoSheet } from "./videos/forca/Elenco";
 import { ImortalShort, IMORTAL_FRAMES, ImortalThumbH } from "./videos/imortal/Imortal";
 import { CraqueShort, CRAQUE_FRAMES, CraqueThumbH } from "./videos/craque/Craque";
 import { CidadeShort, CIDADE_FRAMES, CidadeThumbH } from "./videos/cidade/Cidade";
+import { FugaShort, FUGA_FRAMES, FugaThumbH } from "./videos/fuga/Fuga";
 import { MarcaBanner, MarcaPerfil, MarcaAgua } from "./videos/imortal/Marca";
 export const RemotionRoot: React.FC = () => (<>
   <Composition id="VidaCartoon" component={VidaShort} durationInFrames={VIDA_FRAMES} fps={30} width={1080} height={1920} />
@@ -17,6 +18,8 @@ export const RemotionRoot: React.FC = () => (<>
   <Composition id="CraqueThumbH" component={CraqueThumbH} durationInFrames={CRAQUE_FRAMES} fps={30} width={1280} height={720} />
   <Composition id="CidadeCartoon" component={CidadeShort} durationInFrames={CIDADE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CidadeThumbH" component={CidadeThumbH} durationInFrames={CIDADE_FRAMES} fps={30} width={1280} height={720} />
+  <Composition id="FugaCartoon" component={FugaShort} durationInFrames={FUGA_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="FugaThumbH" component={FugaThumbH} durationInFrames={FUGA_FRAMES} fps={30} width={1280} height={720} />
   <Composition id="MarcaBanner" component={MarcaBanner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaPerfil" component={MarcaPerfil} durationInFrames={1} fps={30} width={800} height={800} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaAgua" component={MarcaAgua} durationInFrames={1} fps={30} width={600} height={600} defaultProps={{ canal: 0 }} />
