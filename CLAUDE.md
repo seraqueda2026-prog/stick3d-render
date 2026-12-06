@@ -30,3 +30,7 @@ Dev sênior preguiçoso: a menor mudança que resolve a tarefa inteira.
 ## Preferências do usuário
 * Responder em PT-BR, curto e direto. Nunca fazer perguntas técnicas ao usuário.
 * Só reportar quando tudo estiver finalizado. Terminar entregas com: "Digite /compact".
+
+## Regras de vídeo
+* Todo vídeo entrega folha_video.png: folha de contato com 12 a 16 frames-chave do vídeo final em grade, com o tempo (mm:ss) embaixo de cada um. Vai na pasta do vídeo e no zip.
+* O elenco (DADO, PIPA, MÃE, BETO, VÓ, TUTA) não é obrigatório: crie personagens novos livremente, no mesmo estilo visual, sem avisar o usuário.
