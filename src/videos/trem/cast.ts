@@ -466,10 +466,10 @@ const outside = (f: number, t: number, cam: CamInfo, out: Stage) => {
   put(cam, out, ICE, FROZEN[0], FROZEN[2], t, { expr: "shock", blink: 0, prop: "out", noBlob: false });
   if (f < 234) {
     const k = life(t, 5.76, 7.85);
-    if (k > 0.02) { const u = q((t * 0.35) % 1, 40), X0 = trainX(5.4); fxAt(out, `planet${u}`, 600, 600, (p) => fxPlanet(p, u), X0 + 26, 21, 34, 15 * k, 15 * k); }
+    if (k > 0.02) { const u = q((t * 0.35) % 1, 40), fx = cam.right.z, fz = -cam.right.x; fxAt(out, `planet${u}`, 600, 600, (p) => fxPlanet(p, u), cam.pos.x + fx * 40 - cam.right.x * 6, cam.pos.y + 13, cam.pos.z + fz * 40 - cam.right.z * 6, 13 * k, 13 * k); }
   }
   if (f >= 270) {
-    mult(out, "-89°C", t, 10.0, 13.2, FROZEN[0] + 0.25, 2.75, FROZEN[2] - 0.4, 1.05, "#9fd4ff");
+    mult(out, "-89°C", t, 10.0, 13.2, FROZEN[0] + 0.25, 2.42, FROZEN[2] - 0.4, 0.95, "#9fd4ff");
     icon(out, "☠️", t, 10.24, 13.2, FROZEN[0] - 0.85, 1.95, FROZEN[2] - 0.3, 0.45);
   }
 };
