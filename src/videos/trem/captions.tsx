@@ -13,8 +13,8 @@ const groups: G[] = (() => {
 export const Captions: React.FC = () => {
   const t = useCurrentFrame() / 30;
   const idx = groups.findIndex((g, i) => t >= g.a - 0.03 && t < (groups[i + 1]?.a ?? 1e9) - 0.03); const g = groups[Math.max(0, idx)];
-  if (!g) return null;
+  if (!g || (idx === groups.length - 1 && t > g.a + 1.5)) return null; // narration over: clear the frame
   const sc = interpolate(t - g.a, [0, 0.12], [0.75, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(2.6)) });
   const w = CAP.x1 - CAP.x0, size = Math.min(CAP.max, Math.floor((w - 24) / (g.text.length * 0.74)));
-  return <div style={{ position: "absolute", left: CAP.x0, width: w, top: CAP.cy, transform: `translateY(-50%) scale(${sc})`, textAlign: "center", whiteSpace: "nowrap", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: size, lineHeight: 1.05, color: "#fff", WebkitTextStroke: `${Math.round(size * 0.14)}px #000`, paintOrder: "stroke fill", textShadow: "0 12px 0 rgba(0,0,0,.35)", textTransform: "uppercase" }}>{g.text}</div>;
+  return <div style={{ position: "absolute", left: CAP.x0, width: w, top: CAP.cy, transform: `translateY(-50%) scale(${sc})`, textAlign: "center", whiteSpace: "normal", overflowWrap: "break-word", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: size, lineHeight: 1.05, color: "#fff", WebkitTextStroke: `${Math.round(size * 0.14)}px #000`, paintOrder: "stroke fill", textShadow: "0 12px 0 rgba(0,0,0,.35)", textTransform: "uppercase" }}>{g.text}</div>;
 };

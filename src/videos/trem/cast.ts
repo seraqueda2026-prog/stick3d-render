@@ -469,7 +469,7 @@ const outside = (f: number, t: number, cam: CamInfo, out: Stage) => {
     if (k > 0.02) { const u = q((t * 0.35) % 1, 40), fx = cam.right.z, fz = -cam.right.x; fxAt(out, `planet${u}`, 600, 600, (p) => fxPlanet(p, u), cam.pos.x + fx * 40 - cam.right.x * 6, cam.pos.y + 13, cam.pos.z + fz * 40 - cam.right.z * 6, 13 * k, 13 * k); }
   }
   if (f >= 270) {
-    mult(out, "-89°C", t, 10.0, 13.2, FROZEN[0] + 0.25, 2.42, FROZEN[2] - 0.4, 0.95, "#9fd4ff");
+    icon(out, "🥶", t, 10.0, 13.2, FROZEN[0] + 0.25, 2.42, FROZEN[2] - 0.4, 0.42); // no on-screen text: the user wants only the captions
     icon(out, "☠️", t, 10.24, 13.2, FROZEN[0] - 0.85, 1.95, FROZEN[2] - 0.3, 0.45);
   }
 };
@@ -574,9 +574,8 @@ const corridor = (f: number, t: number, cam: CamInfo, out: Stage) => {
   const h = hero(cam, out, t, { expr: close ? (t < 47.7 ? "nervous" : "stern") : "stern", back: !close && !facingCam(cam, heroAt(t).p[0], 1) }, [47.7]);
   if (close && t > 46.9) { const u = q((t * 1.5) % 1, 12); fxAt(out, `sweat${u}`, 300, 300, (p) => fxSweat(p, u), h.p[0] + 0.12, 1.85, h.p[2], 0.45, 0.45); }
   if (f >= 1461) {
-    const pct = Math.round(100 - 96 * smooth((t - 48.76) / 1.9));
-    mult(out, `VOLTAR: ${pct}%`, t, 48.7, 52.7, h.p[0] + 0.15, 2.45, h.p[2], 1.05, pct < 30 ? RED : "#ffd23a");
-    if (t > 51.0) glowAt(out, h.p[0] + 8, 1.4, 0, 3 + 6 * smooth((t - 51) / 1.2));
+    icon(out, "💀", t, 48.7, 52.7, h.p[0] + 0.15, 2.45, h.p[2], 0.42); // no on-screen text
+    if (t > 54.1) glowAt(out, h.p[0] + 8, 1.4, 0, 3 + 6 * smooth((t - 54.1) / 1.2));
   }
 };
 export const stage = (id: number, t: number, cam: CamInfo): Stage => {

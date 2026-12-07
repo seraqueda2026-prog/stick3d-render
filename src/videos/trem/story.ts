@@ -2,7 +2,7 @@
 // revolt through the locked steel doors, crosses strange cars, guards and traps, breaks the security door and enters the
 // lit corridor. Shots timed to the narration words (trem/voice/words_raw.json).
 export const FPS = 30;
-export const TOTAL = 1580;
+export const TOTAL = 1680;
 export const D0 = 0;
 export type V3 = [number, number, number];
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -51,7 +51,7 @@ export const ALL: ShotDef[] = [...SHOTS, ...EXTRA];
 export const XFADE: Record<number, number> = { 2: 10, 3: 10, 12: 8 };
 /** 4-frame white pops: door burst open, ram hits, the security door falls */
 export const FLASHES = [841, 856, 868, 1269, 1297, 1315];
-export const WHITE_AT = 51.9;                     // the corridor light takes the frame at the end
+export const WHITE_AT = 55.0;                     // the corridor light takes the frame at the end
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const layersAt = (f: number): { id: number; alpha: number }[] => {
   for (const s of SHOTS) {

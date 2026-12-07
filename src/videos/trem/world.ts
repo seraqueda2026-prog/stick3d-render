@@ -58,11 +58,11 @@ const secDoorTex = () => ctex("secDoor", 512, 640, (g, r) => {
   g.strokeStyle = "#241726"; g.lineWidth = 14; g.beginPath(); g.arc(256, 300, 110, 0, 7); g.stroke();
   g.lineWidth = 12; for (let a = 0; a < 3; a++) { const c = Math.cos(a * 2.09), s = Math.sin(a * 2.09); g.beginPath(); g.moveTo(256 - c * 110, 300 - s * 110); g.lineTo(256 + c * 110, 300 + s * 110); g.stroke(); }
   g.fillStyle = "#d8dde6"; g.beginPath(); g.arc(256, 300, 26, 0, 7); g.fill(); g.stroke();
-  g.fillStyle = "#e2453c"; g.fillRect(170, 70, 172, 70); g.fillStyle = "#ffffff"; g.font = "900 48px Inter, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("ALTO", 256, 106);
+  g.fillStyle = "#e2453c"; g.fillRect(170, 70, 172, 70); g.fillStyle = "#ffffff"; g.fillRect(196, 98, 120, 16);
 });
 const secSignTex = () => ctex("secSign", 512, 128, (g) => {
   g.fillStyle = "#241726"; g.fillRect(0, 0, 512, 128); g.fillStyle = "#e2453c"; g.fillRect(8, 8, 496, 112);
-  g.fillStyle = "#ffffff"; g.font = "900 70px Inter, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("SEGURANÇA", 256, 68);
+  g.fillStyle = "#ffffff"; for (let x = 40; x < 480; x += 80) { g.beginPath(); g.moveTo(x, 34); g.lineTo(x + 40, 64); g.lineTo(x, 94); g.lineTo(x + 18, 64); g.fill(); }
 });
 const steelDoorTex = () => ctex("steelDoor", 256, 512, (g, r) => {
   g.fillStyle = "#717986"; g.fillRect(0, 0, 256, 512);
