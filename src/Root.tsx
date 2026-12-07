@@ -13,6 +13,7 @@ import { TremShort, TREM_FRAMES, TremThumbH } from "./videos/trem/Trem";
 import { LocoShort, LOCO_FRAMES, LocoThumbH } from "./videos/loco/Loco";
 import { PrisaoShort, PRISAO_FRAMES } from "./videos/prisao/Prisao";
 import { DescidaShort, DESCIDA_FRAMES } from "./videos/descida/Descida";
+import { SimulacaoShort, SIMULACAO_FRAMES } from "./videos/simulacao/Simulacao";
 import { MarcaBanner, MarcaPerfil, MarcaAgua } from "./videos/imortal/Marca";
 export const RemotionRoot: React.FC = () => (<>
   <Composition id="VidaCartoon" component={VidaShort} durationInFrames={VIDA_FRAMES} fps={30} width={1080} height={1920} />
@@ -33,6 +34,7 @@ export const RemotionRoot: React.FC = () => (<>
   <Composition id="LocoThumbH" component={LocoThumbH} durationInFrames={LOCO_FRAMES} fps={30} width={1280} height={720} />
   <Composition id="PrisaoCartoon" component={PrisaoShort} durationInFrames={PRISAO_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="DescidaCartoon" component={DescidaShort} durationInFrames={DESCIDA_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="SimulacaoCartoon" component={SimulacaoShort} durationInFrames={SIMULACAO_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MarcaBanner" component={MarcaBanner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaPerfil" component={MarcaPerfil} durationInFrames={1} fps={30} width={800} height={800} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaAgua" component={MarcaAgua} durationInFrames={1} fps={30} width={600} height={600} defaultProps={{ canal: 0 }} />
