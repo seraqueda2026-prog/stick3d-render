@@ -129,7 +129,7 @@ const S3a = (f: number) => { const x = Math.min(hx(f), CDX - 1.85); return dolly
 const S4a = (f: number) => dolly([LX + 0.6, 1.95, 0.9], [LX + 18, 2.2, 0], pushK(f, 300, 0.0012), { fov: 56 });
 const S4b = (f: number) => dolly([LX + 12.6, 1.45, 2.1], [WHEEL[0] - 0.2, 2.25, 0], pushK(f, 417, 0.002), { fov: 52 });
 // 5: the creator and him in front of the panel
-const S5a = (f: number) => dolly([LX + 8.3, 1.6, 3.6], [LX + 8.3, 1.3, -1.3], pushK(f, 570, 0.0014), { fov: 52 });
+const S5a = (f: number) => dolly([LX + 8.3, 1.6, 2.7], [LX + 8.3, 1.3, -1.3], pushK(f, 570, 0.0012), { fov: 58 }); // lens stays inside the room (wall at z = HW2)
 // 6: the panel's kids -> close on his face
 const S6a = (f: number) => dolly([LX + 7.4, 1.5, 0.3], [LX + 7.4, 1.45, PANEL_Z], pushK(f, 810, 0.0022), { fov: 54 });
 const S6b = (f: number) => dolly([LX + 9.4, 1.5, 0.9], [LX + 8.85, 1.42, -1.0], pushK(f, 966, 0.0022), { fov: 44 });
