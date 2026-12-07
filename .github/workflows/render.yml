@@ -7,8 +7,8 @@ on:
       last:        { description: "ultimo quadro", default: "299" }
       machines:    { description: "maquinas ao mesmo tempo (o plano faz pedacos que encolhem para ninguem ficar parado)", default: "16" }
       minchunk:    { description: "menor pedaco (quadros)", default: "14" }
-      props:       { description: "inputProps JSON", default: '{"post":{"dpr":0.6666666666666666,"msaa":2}}' }
-      scale:       { description: "escala", default: "0.6666666666666666" }
+      props:       { description: "inputProps JSON", default: '{}' }
+      scale:       { description: "escala (final = 1 -> 1080x1920; nao usar 1.3333/2K)", default: "1" }
       stills:      { description: 'imagens extras JSON [{"comp","name","props","scale","fmt"}]', default: "[]" }
 jobs:
   plan:
