@@ -35,3 +35,4 @@ Dev sênior preguiçoso: a menor mudança que resolve a tarefa inteira.
 * Todo vídeo entrega folha_video.png: folha de contato com 12 a 16 frames-chave do vídeo final em grade, com o tempo (mm:ss) embaixo de cada um. Vai na pasta do vídeo e no zip.
 * O elenco (DADO, PIPA, MÃE, BETO, VÓ, TUTA) não é obrigatório: crie personagens novos livremente, no mesmo estilo visual, sem avisar o usuário.
 * Render final em 1080x1920 (sem --scale / sem 2K), igual aos vídeos anteriores ao trem.
+* Narração: ElevenLabs, voz Will (Deep, Smooth and Affectionate), modelo Eleven v4, stability 0.5, similarity 0.75, style 0.
