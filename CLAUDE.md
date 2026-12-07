@@ -34,7 +34,7 @@ Dev sênior preguiçoso: a menor mudança que resolve a tarefa inteira.
 ## Regras de vídeo
 * Todo vídeo entrega folha_video.png: folha de contato com 12 a 16 frames-chave do vídeo final em grade, com o tempo (mm:ss) embaixo de cada um. Vai na pasta do vídeo e no zip.
 * O elenco (DADO, PIPA, MÃE, BETO, VÓ, TUTA) não é obrigatório: crie personagens novos livremente, no mesmo estilo visual, sem avisar o usuário.
-* Render final em 1080x1920 (sem --scale / sem 2K), igual aos vídeos anteriores ao trem.
+* Render final em 720x1280 (scale 0.6666666666666666), padrão pedido pelo usuário para economizar. Nunca 2K.
 * Narração: ElevenLabs, voz Will (Deep, Smooth and Affectionate), voice_id CstacWqMhJQlnfLPxRG4 (não bIHbv24MWmeRgasZH58o, que é outro Will em inglês), modelo Eleven v4, stability 0.5, similarity 0.75, style 0.
 * Gerar SEMPRE uma única versão da narração (generations_count=1 no conector ElevenLabs; uma chamada na API). Nunca gerar variações.
 * Se a API direta der 401, a voz pode vir pelo conector ElevenLabs (creative_generate_speech, eleven_v4); o mp3 é baixado de elevenlabsusercontent.com.
