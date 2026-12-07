@@ -1,8 +1,20 @@
 // "A locomotiva" (sequel to "O trem sem fim"): after the war through the cars he reaches the locomotive door, finds the
 // sacred engine, its creator, the panel run by kids fitted in as parts, the guards closing in, and blows the engine up
-// to stop the train for good. Shots timed to the narration words (loco/voice/words_raw.json).
+// to stop the train for good. Shots timed to the Piper narration words; retimed to the ElevenLabs take by WARP below.
 export const FPS = 30;
 export const TOTAL = 1470;
+/** Narration v2 (ElevenLabs "Will", 50.7 s): the picture keeps its story time (TOTAL frames, the old 49 s timeline)
+ *  and is retimed to the new voice by a piecewise-linear warp anchored on the beat words: [story s, output s].
+ *  Same anchors drive the SFX/music timing (sfx_loco.py reads this line). After the last word: +7 s, slope 1. */
+export const WARP: [number, number][] = [[0, 0], [3.6, 4.48], [6.44, 7.6], [10.34, 11.84], [13.9, 16.48], [19.46, 23.44], [21.04, 25.2], [23.76, 28.56], [27.62, 32.24], [30.82, 35.92], [32.22, 37.28], [34.38, 40.2], [37.98, 43.92], [40.76, 47.2], [42.1, 48.96], [43.02, 50.02], [49, 56]];
+export const OUT_FRAMES = TOTAL + 210;
+/** output frame -> story frame (fractional) */
+export const storyF = (f: number) => {
+  const t = f / FPS; let i = 0;
+  while (i + 2 < WARP.length && t >= WARP[i + 1][1]) i++;
+  const [a0, b0] = WARP[i], [a1, b1] = WARP[i + 1];
+  return (a0 + ((t - b0) * (a1 - a0)) / (b1 - b0)) * FPS;
+};
 export const D0 = 0;
 export type V3 = [number, number, number];
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));

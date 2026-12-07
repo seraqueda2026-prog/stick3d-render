@@ -515,7 +515,7 @@ export class World {
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 20; sc.far = 900; sc.updateProjectionMatrix();
     this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * (Rr / 12);
     // flashes: the world pops cold white on door bursts and ram hits
-    const fl = Math.max(0, ...[1321, 1336].map((a) => (f >= a && f < a + 4 ? [0.8, 0.5, 0.25, 0.1][f - a] : 0)));
+    const fl = Math.max(0, ...[1321, 1336].map((a) => (f >= a && f < a + 4 ? [0.8, 0.5, 0.25, 0.1][Math.floor(f - a)] : 0)));
     const L3 = (a: number[], b: number[]) => a.map((v, i) => v + (b[i] - v) * fl) as [number, number, number];
     let lit = L.lit, shade = L.shade;
     // cold snow light outside; very dark guard / trap cars; bright white corridor

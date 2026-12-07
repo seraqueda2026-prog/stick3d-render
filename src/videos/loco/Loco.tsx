@@ -18,10 +18,10 @@ import { InkPass, noInkFallback } from "./ink";
 import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { Kit } from "./build";
-import { TOTAL, FLASHES, WHITE_AT, ALL, layersAt, dofAt, V3 } from "./story";
+import { OUT_FRAMES, storyF, FLASHES, WHITE_AT, ALL, layersAt, dofAt, V3 } from "./story";
 import { Captions } from "./captions";
 
-export const LOCO_FRAMES = TOTAL;
+export const LOCO_FRAMES = OUT_FRAMES;
 
 /** A/B switches for test stills only (Remotion inputProps `{ post: { ink: false, ... } }`); everything is on by default. */
 type PostToggles = { ink: boolean; lens: boolean; pre: boolean; bloom: boolean; grade: boolean; grain: boolean };
@@ -50,7 +50,7 @@ export const useKit = () => {
 
 export type DofOver = { cInf: number; focus: V3 };
 const Inner: React.FC<{ id: number; kit: Kit; dof?: DofOver }> = ({ id, kit, dof }) => {
-  const f = useCurrentFrame();
+  const f = storyF(useCurrentFrame()); // story time (captions keep the real frame)
   const { camera, scene } = useThree();
   const world = useMemo(() => new World(kit), [kit]);
   const target = useMemo(() => new THREE.Vector3(), []);
@@ -123,11 +123,11 @@ export const LocoThumbH: React.FC = () => {
   );
 };
 export const LocoShort: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = storyF(useCurrentFrame()); // story time (captions keep the real frame)
   const thumb = !!(getInputProps() as { thumb?: boolean }).thumb;
   const kit = useKit();
   if (!kit) return null;
-  const flash = Math.max(0, ...FLASHES.map((a) => (f >= a && f < a + 4 ? [0.85, 0.6, 0.35, 0.15][f - a] : 0)), Math.min(1, Math.max(0, (f / 30 - WHITE_AT) / 0.6)));
+  const flash = Math.max(0, ...FLASHES.map((a) => (f >= a && f < a + 4 ? [0.85, 0.6, 0.35, 0.15][Math.floor(f - a)] : 0)), Math.min(1, Math.max(0, (f / 30 - WHITE_AT) / 0.6)));
   return (
     <AbsoluteFill style={{ background: "#000000" }}>
       {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} kit={kit} alpha={l.alpha} />)}
