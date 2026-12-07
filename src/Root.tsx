@@ -10,6 +10,7 @@ import { CidadeShort, CIDADE_FRAMES, CidadeThumbH } from "./videos/cidade/Cidade
 import { FugaShort, FUGA_FRAMES, FugaThumbH } from "./videos/fuga/Fuga";
 import { TravessiaShort, TRAVESSIA_FRAMES, TravessiaThumbH } from "./videos/travessia/Travessia";
 import { TremShort, TREM_FRAMES, TremThumbH } from "./videos/trem/Trem";
+import { LocoShort, LOCO_FRAMES, LocoThumbH } from "./videos/loco/Loco";
 import { MarcaBanner, MarcaPerfil, MarcaAgua } from "./videos/imortal/Marca";
 export const RemotionRoot: React.FC = () => (<>
   <Composition id="VidaCartoon" component={VidaShort} durationInFrames={VIDA_FRAMES} fps={30} width={1080} height={1920} />
@@ -26,6 +27,8 @@ export const RemotionRoot: React.FC = () => (<>
   <Composition id="TravessiaThumbH" component={TravessiaThumbH} durationInFrames={TRAVESSIA_FRAMES} fps={30} width={1280} height={720} />
   <Composition id="TremCartoon" component={TremShort} durationInFrames={TREM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="TremThumbH" component={TremThumbH} durationInFrames={TREM_FRAMES} fps={30} width={1280} height={720} />
+  <Composition id="LocoCartoon" component={LocoShort} durationInFrames={LOCO_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="LocoThumbH" component={LocoThumbH} durationInFrames={LOCO_FRAMES} fps={30} width={1280} height={720} />
   <Composition id="MarcaBanner" component={MarcaBanner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaPerfil" component={MarcaPerfil} durationInFrames={1} fps={30} width={800} height={800} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaAgua" component={MarcaAgua} durationInFrames={1} fps={30} width={600} height={600} defaultProps={{ canal: 0 }} />
