@@ -38,3 +38,5 @@ Dev sênior preguiçoso: a menor mudança que resolve a tarefa inteira.
 * Narração: ElevenLabs, voz Will (Deep, Smooth and Affectionate), voice_id CstacWqMhJQlnfLPxRG4 (não bIHbv24MWmeRgasZH58o, que é outro Will em inglês), modelo Eleven v4, stability 0.5, similarity 0.75, style 0.
 * Gerar SEMPRE uma única versão da narração (generations_count=1 no conector ElevenLabs; uma chamada na API). Nunca gerar variações.
 * Se a API direta der 401, a voz pode vir pelo conector ElevenLabs (creative_generate_speech, eleven_v4); o mp3 é baixado de elevenlabsusercontent.com.
+
+* Todo vídeo entrega também: capa.png (vertical 720x1280, um frame forte do vídeo com o título grande legível, mesmo estilo do vídeo), titulo.txt (curto, gancho, PT-BR), descricao.txt (PT-BR, 3–6 linhas + hashtags principais), tags.txt (exatamente 400 tags PT-BR/EN relacionadas ao tema, únicas, sem repetir, separadas por vírgula, uma linha). Tudo vai no zip junto com os outros arquivos e é enviado ao usuário.
