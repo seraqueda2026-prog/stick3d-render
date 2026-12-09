@@ -105,7 +105,7 @@ export const ShotView: React.FC<{ id: number; kit: Kit; alpha: number; w?: numbe
   </AbsoluteFill>
 );
 
-const ThumbTitle: React.FC<{ size: number; top: number; lines?: [string, string] }> = ({ size, top, lines = ["ACORDOU", "90 ANOS CEDO"] }) => (
+const ThumbTitle: React.FC<{ size: number; top: number; lines?: [string, string] }> = ({ size, top, lines = ["VOCÊ ACORDOU", "90 ANOS CEDO"] }) => (
   <div style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", fontFamily: "Inter, Arial", fontWeight: 900, fontSize: size, lineHeight: 1.0, color: "#ffd23a",
     WebkitTextStroke: `${Math.round(size * 0.16)}px #241726`, paintOrder: "stroke fill", textShadow: `0 ${Math.round(size * 0.09)}px 0 rgba(36,23,38,.55)` }}>
     <div style={{ color: "#ffffff" }}>{lines[0]}</div><div>{lines[1]}</div>
