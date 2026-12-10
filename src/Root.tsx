@@ -17,6 +17,7 @@ import { SimulacaoShort, SIMULACAO_FRAMES } from "./videos/simulacao/Simulacao";
 import { HibernacaoShort, HIBERNACAO_FRAMES } from "./videos/hibernacao/Hibernacao";
 import { GravidadeShort, GRAVIDADE_FRAMES } from "./videos/gravidade/Gravidade";
 import { GravidadeV2Short, GRAVIDADE2_FRAMES } from "./videos/gravidade2/Gravidade2";
+import { LoopShort, LOOP_FRAMES } from "./videos/loop/Loop";
 import { MarcaBanner, MarcaPerfil, MarcaAgua } from "./videos/imortal/Marca";
 export const RemotionRoot: React.FC = () => (<>
   <Composition id="VidaCartoon" component={VidaShort} durationInFrames={VIDA_FRAMES} fps={30} width={1080} height={1920} />
@@ -41,6 +42,7 @@ export const RemotionRoot: React.FC = () => (<>
   <Composition id="HibernacaoCartoon" component={HibernacaoShort} durationInFrames={HIBERNACAO_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GravidadeCartoon" component={GravidadeShort} durationInFrames={GRAVIDADE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="GravidadeV2Cartoon" component={GravidadeV2Short} durationInFrames={GRAVIDADE2_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="LoopCartoon" component={LoopShort} durationInFrames={LOOP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MarcaBanner" component={MarcaBanner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaPerfil" component={MarcaPerfil} durationInFrames={1} fps={30} width={800} height={800} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaAgua" component={MarcaAgua} durationInFrames={1} fps={30} width={600} height={600} defaultProps={{ canal: 0 }} />
