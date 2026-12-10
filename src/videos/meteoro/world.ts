@@ -10,7 +10,7 @@ import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
-import { FPS, ALL, camAt, FLASHES, IM, HERO, T_IMPACT, inCorridor, shockR, heatAt, engulfAt, smooth, lerp, VOLC } from "./story";
+import { FPS, ALL, camAt, FLASHES, IM, HERO, T_IMPACT, inCorridor, inRun, shockR, heatAt, engulfAt, smooth, lerp, VOLC } from "./story";
 
 export const loadKit = () => Promise.resolve({} as Kit);
 
@@ -193,7 +193,7 @@ export class World {
     let n = 0;
     for (let i = 0; i < 70 && n < 44; i++) {
       const x = -120 + 240 * hr(i, 50) + 10, z = -205 + 215 * hr(i, 51);
-      if (Math.abs(z - riverZ(x)) < 18 || (Math.abs(x - HERO[0]) < 12 && z > -14) || (Math.abs(x - 12) < 9 && Math.abs(z + 14) < 10) || inCorridor(x, z)) continue;
+      if (Math.abs(z - riverZ(x)) < 18 || (Math.abs(x - HERO[0]) < 12 && z > -14) || (Math.abs(x - 12) < 9 && Math.abs(z + 14) < 10) || inCorridor(x, z) || inRun(x, z)) continue;
       const s = 0.85 + 0.6 * hr(i, 52), h = (10 + 5 * hr(i, 53)) * s, g = new THREE.Group();
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.32 * s, 0.56 * s, h, 7), bark); trunk.position.y = h / 2; g.add(trunk);
       const crown = new THREE.Group();
@@ -202,7 +202,7 @@ export class World {
     }
     for (let i = 0; i < 26; i++) {
       const x = -140 + 280 * hr(i + 90, 54), z = -215 + 225 * hr(i + 90, 55);
-      if (Math.abs(z - riverZ(x)) < 14 || (Math.abs(x - HERO[0]) < 12 && z > -14) || inCorridor(x, z)) continue;
+      if (Math.abs(z - riverZ(x)) < 14 || (Math.abs(x - HERO[0]) < 12 && z > -14) || inCorridor(x, z) || inRun(x, z)) continue;
       const s = 0.9 + 1.5 * hr(i, 56), m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), i % 2 ? rock : rockD);
       m.scale.set(s * 1.1, s * 0.8, s); m.position.y = 0.4 * s; const g = new THREE.Group(); g.add(m); add(g, x, z, "rock", s, i + 90);
     }

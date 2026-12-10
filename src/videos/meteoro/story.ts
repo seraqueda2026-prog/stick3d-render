@@ -208,14 +208,15 @@ export const freezeAt = (_t: number) => 0;
 export const slowAt = (_t: number) => 0;
 export const T_CLASH = T_IMPACT;
 
-/** shots whose camera corridor (first 14 m of the view ray) is kept free of scenery so no leaf, trunk or rock blocks the frame */
+/** shots whose camera corridor (first 14 m of the view ray, 45 m in shot 17) is kept free of scenery so no leaf, trunk or rock blocks the frame */
 const CLEAR_SHOTS = [9, 10, 15, 17, 20, 23, 24];
+const CLEAR_LEN: Record<number, number> = { 17: 45 };
 const CLEAR: { x0: number; z0: number; dx: number; dz: number; l: number }[] = [];
 for (const id of CLEAR_SHOTS) {
   const sh = SHOTS[id - 1];
   for (let f = sh.a; f < sh.b; f += 4) {
     const c = camAt(id, f), dx = c.look[0] - c.pos[0], dz = c.look[2] - c.pos[2], n = Math.hypot(dx, dz) || 1;
-    CLEAR.push({ x0: c.pos[0], z0: c.pos[2], dx: dx / n, dz: dz / n, l: Math.min(14, n) });
+    CLEAR.push({ x0: c.pos[0], z0: c.pos[2], dx: dx / n, dz: dz / n, l: Math.min(CLEAR_LEN[id] ?? 14, n) });
   }
 }
 /** true when (x,z) sits in a protected camera corridor (radius r metres) */
@@ -223,3 +224,5 @@ export const inCorridor = (x: number, z: number, r = 4) => CLEAR.some((c) => {
   const u = Math.max(0, Math.min(c.l, (x - c.x0) * c.dx + (z - c.z0) * c.dz));
   return Math.hypot(x - (c.x0 + c.dx * u), z - (c.z0 + c.dz * u)) < r;
 });
+/** the hero's run area: no knock-down tree or rock may stand (or fall) there */
+export const inRun = (x: number, z: number) => x > -22 && x < 46 && z > -26 && z < 12;
