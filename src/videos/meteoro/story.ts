@@ -150,7 +150,7 @@ const C12 = (f: number) => dolly([hx + 2, 1.0, hz + 6], [IM[0] * 0.3, 40, IM[2] 
 // ---- 13-15: the stampede
 const C13 = (f: number) => sweep([-70, 2.2, 14], [10, 2.2, 14], [-40, 2.4, -14], [30, 2.4, -14], f, 540, 585, { fov: 56, roll: 0.03 });
 const C14 = (f: number) => { const h = heroPos(T(f)); return dolly([h[0] - 1.3, 1.7, h[2] + 5], [h[0] + 0.4, 1.4, h[2]], pushK(f, 585, 0.008), { fov: 36, roll: 0.05 }); };
-const C15 = (f: number) => sweep([-6, 0.5, 14], [8, 0.9, 10], [14, 3.5, -24], [-4, 3.5, -22], f, 630, 675, { fov: 62, roll: -0.05 });
+const C15 = (f: number) => sweep([-6, 1.4, 14], [8, 1.6, 10], [14, 3.5, -24], [-4, 3.5, -22], f, 630, 675, { fov: 62, roll: -0.05 });
 // ---- 16-19: the impact and the shock wave
 const C16 = (f: number) => { const h = heroPos(T(f)); return dolly([h[0] + 3, 2.4, h[2] + 4], [IM[0] * 0.9, 18, IM[2]], pushK(f, 675, 0.003), { fov: 58, roll: 0.03 }); };
 const C17 = (f: number) => sweep([-60, 30, 36], [30, 24, 26], [28, 6, -150], [20, 8, -150], f, 715, 760, { fov: 56, roll: -0.04 });
@@ -160,8 +160,8 @@ const C19 = (f: number) => { const h = heroPos(T(f)); return dolly([h[0] - 0.3, 
 const C20 = (f: number) => { const h = heroPos(T(f)); return dolly([h[0] + 2, 1.3, h[2] + 7], [h[0] - 6, 7, h[2] - 90], pushK(f, 835, 0.004), { fov: 50, roll: 0.04 }); };
 const C21 = (f: number) => { const r = dp("r1", T(f)); return dolly([r[0] + 8, 1.4, r[2] + 12], [r[0] - 2, 4.2, r[2]], pushK(f, 885, 0.003), { fov: 50, roll: -0.05 }); };
 const C22 = (f: number) => { const r = dp("r1", T(f)); return sweep([r[0] + 6, 1.1, r[2] + 15], [r[0] - 8, 3.0, r[2] + 15], [r[0] - 3, 4.4, r[2]], [r[0] - 12, 4.4, r[2]], f, 935, 985, { fov: 54, roll: 0.05 }); };
-const C23 = (f: number) => { const h = heroPos(T(f)); return dolly([h[0] - 7, 4.5, h[2] + 10], [h[0] + 1, 2.4, h[2] - 24], pushK(f, 985, 0.004), { fov: 52, roll: -0.03 }); };
-const C24 = (f: number) => { const h = heroPos(T(f)); return dolly([h[0] - 4, 2.6, h[2] + 16], [h[0] + 6, 14, h[2] - 120], pushK(f, 1020, 0.0035), { fov: 56, roll: 0.02 }); };
+const C23 = (f: number) => { const h = heroPos(T(f)); return dolly([h[0] - 1.4, 1.7, h[2] + 5.2], [h[0] + 0.2, 1.45, h[2]], pushK(f, 985, 0.008), { fov: 36, roll: -0.03 }); };
+const C24 = (f: number) => { const h = heroPos(T(f)); return dolly([h[0] - 2.6, 2.0, h[2] + 10], [h[0] + 0.4, 2.2, h[2] - 4], pushK(f, 1020, 0.006), { fov: 44, roll: 0.02 }); };
 
 export const CAMS: Record<number, Key[]> = Object.fromEntries([C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24].map((c, i) => [i + 1, [{ f: CUTS[i], s: c }]]));
 
@@ -207,3 +207,19 @@ export const dofAt = (f: number) => {
 export const freezeAt = (_t: number) => 0;
 export const slowAt = (_t: number) => 0;
 export const T_CLASH = T_IMPACT;
+
+/** shots whose camera corridor (first 14 m of the view ray) is kept free of scenery so no leaf, trunk or rock blocks the frame */
+const CLEAR_SHOTS = [9, 10, 15, 17, 20, 23, 24];
+const CLEAR: { x0: number; z0: number; dx: number; dz: number; l: number }[] = [];
+for (const id of CLEAR_SHOTS) {
+  const sh = SHOTS[id - 1];
+  for (let f = sh.a; f < sh.b; f += 4) {
+    const c = camAt(id, f), dx = c.look[0] - c.pos[0], dz = c.look[2] - c.pos[2], n = Math.hypot(dx, dz) || 1;
+    CLEAR.push({ x0: c.pos[0], z0: c.pos[2], dx: dx / n, dz: dz / n, l: Math.min(14, n) });
+  }
+}
+/** true when (x,z) sits in a protected camera corridor (radius r metres) */
+export const inCorridor = (x: number, z: number, r = 4) => CLEAR.some((c) => {
+  const u = Math.max(0, Math.min(c.l, (x - c.x0) * c.dx + (z - c.z0) * c.dz));
+  return Math.hypot(x - (c.x0 + c.dx * u), z - (c.z0 + c.dz * u)) < r;
+});

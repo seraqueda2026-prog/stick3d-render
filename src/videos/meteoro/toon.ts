@@ -432,15 +432,6 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     const col = o.hat === "cap" ? o.cap! : o.hair!;
     p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
     p.poly(arc, null, ow);
-    if (o.hat === "hair" && o.hairUp) {
-      const ph = o.hairPh ?? 0, ha = o.hairA ?? 0;
-      for (let i = 0; i < 7; i++) {
-        const k = (i - 3) / 3, bx = cx + k * 40 * u, by = crown + 0.26 * HH + 6 * u * Math.abs(k), L = (38 + 26 * ((i * 5) % 3)) * u * o.hairUp;
-        const a = ha + k * 0.35 + 0.25 * Math.sin(ph * 6.28 + i * 1.7), ex = bx + Math.sin(a) * L, ey = by - Math.cos(a) * L;
-        const mx2 = (bx + ex) / 2 + 8 * u * Math.sin(ph * 6.28 + i), my2 = (by + ey) / 2;
-        p.poly([[bx - 7 * u, by], [mx2 - 6 * u, my2], [ex, ey], [mx2 + 6 * u, my2 + 2 * u], [bx + 7 * u, by]], col, 2.4 * u);
-      }
-    }
     if (o.hat === "hair") {
       const s = side ? -1 : facing || 1;
       p.stroke([[cx + s * 10 * u, cut - 30 * u], [cx + s * 2 * u, cut - 12 * u]], 1.2 * u);

@@ -1,5 +1,5 @@
 # Meteoro nos Dinossauros (25-meteoro)
 Sorteio CONSTRUCOES: cenario 32 (planicie com rio + vulcao 53 como acento), hora 107 (meio-dia que esquenta), clima 168 (ceu limpo como contraste), camera 200 + 192/181/180/206 (sweep, baixa, plongee, shake), VFX 259 onda de choque + 258/285/289, extras 297 + 295/296/304, paleta 341 (azul vs laranja), ritmo 369 (cortes 36-60 f, mais rapido no impacto).
-Identidade: heroi explorador, cabelo em tufos espetados #3a2618, jaqueta rosa #e0407a, calca #a98d5e, bota #3a2a22. Prop assinatura: ninho de ovos ao lado do heroi. VFX assinatura: anel de choque + ar distorcido.
+Identidade: heroi explorador, cabelo liso arredondado #3a2618, jaqueta rosa #e0407a, calca #a98d5e, bota #3a2a22. Prop assinatura: ninho de ovos ao lado do heroi. VFX assinatura: anel de choque + ar distorcido.
 Frases -> reacoes (REACOES.md) -> 3 poses/plano: clarao: 32,66,7 | ceu/horizonte: 41,8,31 | bola de fogo: 9,22,35 | ar quente: 125,122,69 | chao treme: 70,104,64 | rocha: 62,65,67 | manadas: 63,41,44 | poeira/impacto: 45,8,63 | ondas: 22,35,9 | onda de calor: 8,31,41 | predadores: 44,45,8.
 Checklist anti-repeticao: camera sem repetir enquadramento seguido; 1 speed ramp (anel de choque lento 0.7 s); silencio de meio segundo apos o impacto; 3 close-ups do heroi alternados com planos gerais; flashes planejados em f8, f684, f1020.

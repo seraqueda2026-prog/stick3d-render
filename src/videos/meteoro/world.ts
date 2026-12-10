@@ -10,7 +10,7 @@ import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
-import { FPS, ALL, camAt, FLASHES, IM, HERO, T_IMPACT, shockR, heatAt, engulfAt, smooth, lerp, VOLC } from "./story";
+import { FPS, ALL, camAt, FLASHES, IM, HERO, T_IMPACT, inCorridor, shockR, heatAt, engulfAt, smooth, lerp, VOLC } from "./story";
 
 export const loadKit = () => Promise.resolve({} as Kit);
 
@@ -136,27 +136,27 @@ export class World {
     // ---- trees (static), cycads, ferns, boulders, tufts, reeds
     for (let i = 0; i < 90; i++) {
       const x = -330 + 660 * hr(i, 11), z = -34 - 420 * hr(i, 12) ** 1.1;
-      if (Math.abs(z - riverZ(x)) < 20 || (Math.abs(x - HERO[0]) < 10 && z > -10)) continue;
+      if (Math.abs(z - riverZ(x)) < 20 || (Math.abs(x - HERO[0]) < 10 && z > -10) || inCorridor(x, z)) continue;
       this.conifer(b, x, z, 0.8 + 0.7 * hr(i, 13), i, bark, i % 3 ? leafB : leafA);
     }
     for (let i = 0; i < 70; i++) {
       const x = -150 + 300 * hr(i, 14), z = 14 - 240 * hr(i, 15);
-      if (Math.abs(z - riverZ(x)) < 12 || (Math.abs(x - HERO[0]) < 5 && Math.abs(z - HERO[2]) < 5)) continue;
+      if (Math.abs(z - riverZ(x)) < 12 || (Math.abs(x - HERO[0]) < 5 && Math.abs(z - HERO[2]) < 5) || inCorridor(x, z)) continue;
       if (i % 2) this.cycad(b, x, z, 1 + 0.7 * hr(i, 16), i, bark, i % 4 ? leafC : leafA); else this.fern(b, x, z, 1.1 + 0.8 * hr(i, 17), i, i % 3 ? leafA : leafB);
     }
-    for (let i = 0; i < 38; i++) { const x = -90 + 180 * hr(i, 18), z = 12 - 50 * hr(i, 19); this.fern(b, x, z, 1.2 + hr(i, 20), 100 + i, leafB); }
+    for (let i = 0; i < 38; i++) { const x = -90 + 180 * hr(i, 18), z = 12 - 50 * hr(i, 19); if (inCorridor(x, z)) continue; this.fern(b, x, z, 1.2 + hr(i, 20), 100 + i, leafB); }
     for (let i = 0; i < 160; i++) {
       const x = -260 + 520 * hr(i, 21), z = 20 - 380 * hr(i, 22) ** 1.2;
-      if (Math.abs(z - riverZ(x)) < 11) continue;
+      if (Math.abs(z - riverZ(x)) < 11 || inCorridor(x, z, 3)) continue;
       this.boulder(b, x, z, 0.6 + 2.4 * hr(i, 23) ** 2, i, i % 3 ? rock : rockD);
     }
     // a rock outcrop beside the hero (a viewpoint)
-    this.boulder(b, HERO[0] + 4.2, HERO[2] - 1.6, 2.4, 901, rock); this.boulder(b, HERO[0] + 6.2, HERO[2] - 2.6, 1.7, 902, rockD); this.boulder(b, HERO[0] - 6.5, HERO[2] - 3.4, 1.9, 903, rock);
+    for (const [dx, dz, s, sd, m] of [[4.2, -1.6, 2.4, 901, rock], [6.2, -2.6, 1.7, 902, rockD], [-6.5, -3.4, 1.9, 903, rock]] as const) if (!inCorridor(HERO[0] + dx, HERO[2] + dz, 3)) this.boulder(b, HERO[0] + dx, HERO[2] + dz, s, sd, m);
     // grass tufts: near the action densely, thinning out
     const tuftM = [lam("tuftA", () => ({ color: "#7aa83c" })), lam("tuftB", () => ({ color: "#97b84a" })), lam("tuftC", () => ({ color: "#c2b060" }))];
     for (let i = 0; i < 1700; i++) {
       const x = -130 + 260 * hr(i, 24), z = 24 - 150 * hr(i, 25) ** 1.4, s = 0.7 + 0.9 * hr(i, 26), m = tuftM[i % 3];
-      if (Math.abs(z - riverZ(x)) < 10) continue;
+      if (Math.abs(z - riverZ(x)) < 10 || inCorridor(x, z, 2.5)) continue;
       for (let k = 0; k < 4; k++) { const a = k * 1.7 + hr(i, k) * 2; b.add(new THREE.ConeGeometry(0.07 * s, 0.9 * s, 3), m, new THREE.Matrix4().compose(V(x + Math.cos(a) * 0.12, 0.38 * s, z + Math.sin(a) * 0.12), new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25)), V(1, 1, 1))); }
     }
     // reeds on the river banks
@@ -193,7 +193,7 @@ export class World {
     let n = 0;
     for (let i = 0; i < 70 && n < 44; i++) {
       const x = -120 + 240 * hr(i, 50) + 10, z = -205 + 215 * hr(i, 51);
-      if (Math.abs(z - riverZ(x)) < 18 || (Math.abs(x - HERO[0]) < 12 && z > -14) || (Math.abs(x - 12) < 9 && Math.abs(z + 14) < 10)) continue;
+      if (Math.abs(z - riverZ(x)) < 18 || (Math.abs(x - HERO[0]) < 12 && z > -14) || (Math.abs(x - 12) < 9 && Math.abs(z + 14) < 10) || inCorridor(x, z)) continue;
       const s = 0.85 + 0.6 * hr(i, 52), h = (10 + 5 * hr(i, 53)) * s, g = new THREE.Group();
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.32 * s, 0.56 * s, h, 7), bark); trunk.position.y = h / 2; g.add(trunk);
       const crown = new THREE.Group();
@@ -202,7 +202,7 @@ export class World {
     }
     for (let i = 0; i < 26; i++) {
       const x = -140 + 280 * hr(i + 90, 54), z = -215 + 225 * hr(i + 90, 55);
-      if (Math.abs(z - riverZ(x)) < 14 || (Math.abs(x - HERO[0]) < 12 && z > -14)) continue;
+      if (Math.abs(z - riverZ(x)) < 14 || (Math.abs(x - HERO[0]) < 12 && z > -14) || inCorridor(x, z)) continue;
       const s = 0.9 + 1.5 * hr(i, 56), m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), i % 2 ? rock : rockD);
       m.scale.set(s * 1.1, s * 0.8, s); m.position.y = 0.4 * s; const g = new THREE.Group(); g.add(m); add(g, x, z, "rock", s, i + 90);
     }

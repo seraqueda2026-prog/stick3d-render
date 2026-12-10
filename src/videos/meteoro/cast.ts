@@ -559,7 +559,7 @@ const fxStreaks = (p: Pen, col: RGB) => {
 };
 
 // ================= "Meteoro": painted effects, dinosaurs, the hero and the 24 shots =================
-const HW = (hair: number): Who => ({ i: 1, okey: `hx${q(hair % 1, 12)}`, o: { ...HEROX, hairUp: 0.6, hairA: 0, hairPh: q(hair % 1, 12) } });
+const HW = (hair: number): Who => ({ i: 1, okey: "hx", o: { ...HEROX, hairUp: 0 } }); // smooth rounded hair, never spiky
 const norm3 = (v: V3): V3 => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
 
 /** soft radial ball (glow / fire / smoke), 256 */
