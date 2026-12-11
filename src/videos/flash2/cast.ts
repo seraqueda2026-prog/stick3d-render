@@ -327,7 +327,7 @@ const fxSweat = (p: Pen, u: number) => {
 };
 
 /** one character seen side-on (running / kicking) moving along (dx, dz) */
-type SAct = { mode?: "march" | "stand" | "kick"; phase?: number; pose?: number; stride?: number; stomp?: number; expr?: Expr; blink?: number; noBlob?: boolean };
+type SAct = { mode?: "march" | "run" | "stand" | "kick"; phase?: number; pose?: number; stride?: number; stomp?: number; expr?: Expr; blink?: number; noBlob?: boolean };
 const putSide = (cam: CamInfo, out: Stage, who: Who, x: number, z: number, t: number, dir: [number, number], a: SAct, swaps: number[] = []) => {
   const mirror = dir[0] * cam.right.x + dir[1] * cam.right.z < 0;
   const lid = a.blink ?? lidAt(t, who.i, swaps);
@@ -789,15 +789,18 @@ const fxGlassCrack = (p: Pen, u: number) => {
 const fxScrap = (p: Pen, k: number) => { const cols = ["#f4efe0", "#e8d8a8", "#7fb05a", "#d8c06a"]; p.poly([[20, 30], [100, 18], [92, 96], [26, 104]], cols[k % 4], 5); p.line([[34, 50], [86, 44]], "rgba(36,23,38,.4)", 3, false); };
 
 // ---------------- the hero ----------------
-/** runner: front/back march when the lens is on the run axis, else a side run card leaning forward */
+/** runner: the full RUN cycle at any angle (canonical, reuse it in every video). Front / back: bodyFront mode "run"
+ *  (knee drive toward the lens, push-off leg behind, bent pumping arms, torso sway, bounce); 3/4 and profile:
+ *  bodySide mode "run" (bent knees, high heel recovery, flight bounce, 13 deg lean, 90 deg pumping arms) plus a
+ *  roll lean on the card. Cadence is capped at 3.4 cycles/s so each step stays readable at 30 fps. */
 const runner = (cam: CamInfo, out: Stage, p: V3, dir: [number, number], t: number, rate: number, expr: Expr, lean: number, noBlob = false) => {
-  const tx = cam.pos.x - p[0], tz = cam.pos.z - p[2], tl = Math.hypot(tx, tz) || 1, c = (tx * dir[0] + tz * dir[1]) / tl, ph = t * rate;
-  if (c > 0.8) put(cam, out, hero(), p[0], p[2], t, { mode: "march", phase: ph, lift: 95, expr, noBlob, blink: 0, tilt: -3 });
-  else if (c < -0.8) put(cam, out, hero(), p[0], p[2], t, { mode: "march", phase: ph, lift: 95, expr, back: true, noBlob, blink: 0 });
+  const tx = cam.pos.x - p[0], tz = cam.pos.z - p[2], tl = Math.hypot(tx, tz) || 1, c = (tx * dir[0] + tz * dir[1]) / tl, ph = t * Math.min(rate, 3.4);
+  if (c > 0.8) put(cam, out, hero(), p[0], p[2], t, { mode: "run", phase: ph, expr, noBlob, blink: 0, tilt: -3 });
+  else if (c < -0.8) put(cam, out, hero(), p[0], p[2], t, { mode: "run", phase: ph, expr, back: true, noBlob, blink: 0 });
   else {
-    putSide(cam, out, hero(), p[0], p[2], t, dir, { mode: "march", phase: ph, stride: 1.6, expr, noBlob, blink: 0 });
+    putSide(cam, out, hero(), p[0], p[2], t, dir, { mode: "run", phase: ph, stride: 1.6, expr, noBlob, blink: 0 });
     const pl = out.places[out.places.length - 1], right = dir[0] * cam.right.x + dir[1] * cam.right.z > 0;
-    pl.roll = (right ? -1 : 1) * lean * Math.min(1, Math.sqrt(1 - c * c) * 1.3);
+    pl.roll = (right ? -1 : 1) * lean * 0.6 * Math.min(1, Math.sqrt(1 - c * c) * 1.3); // the drawing already leans 13 deg
   }
 };
 const lightningBody = (cam: CamInfo, out: Stage, t: number, h: V3, k: number, seed0 = 0) => {
