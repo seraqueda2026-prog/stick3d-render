@@ -22,6 +22,7 @@ import { FlashShort, FLASH_FRAMES } from "./videos/flash/Flash";
 import { FlashPrevShort, PREV_FRAMES } from "./videos/flashprev/Flash";
 import { MeteoroShort, METEORO_FRAMES } from "./videos/meteoro/Meteoro";
 import { Flash2Short, FLASH2_FRAMES } from "./videos/flash2/Flash2";
+import { Gravidade3Short, GRAVIDADE3_FRAMES } from "./videos/gravidade3/Gravidade3";
 import { DinoSheet } from "./videos/meteoro/DinoSheet";
 import { MarcaBanner, MarcaPerfil, MarcaAgua } from "./videos/imortal/Marca";
 export const RemotionRoot: React.FC = () => (<>
@@ -52,6 +53,7 @@ export const RemotionRoot: React.FC = () => (<>
   <Composition id="FlashPreview" component={FlashPrevShort} durationInFrames={PREV_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MeteoroCartoon" component={MeteoroShort} durationInFrames={METEORO_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Flash2Cartoon" component={Flash2Short} durationInFrames={FLASH2_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Gravidade3Cartoon" component={Gravidade3Short} durationInFrames={GRAVIDADE3_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="DinoSheet" component={DinoSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="MarcaBanner" component={MarcaBanner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaPerfil" component={MarcaPerfil} durationInFrames={1} fps={30} width={800} height={800} defaultProps={{ canal: 0 }} />
