@@ -5,8 +5,9 @@
 export const FPS = 30;
 export const VOICE_END = 30.05;
 export const TOTAL = 930; // 31.0 s: voice 30.05 s + tail
-export const OUT_FRAMES = TOTAL;
-export const storyF = (f: number) => f;
+import { WARP } from "./warp";
+export const OUT_FRAMES = WARP.length;
+export const storyF = (f: number) => WARP[Math.min(Math.max(0, Math.round(f)), WARP.length - 1)];
 export type V3 = [number, number, number];
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };

@@ -321,9 +321,9 @@ export const ballTex = () => ctex("ball9", 512, 256, (g) => {
   g.strokeStyle = "rgba(60,50,60,.55)"; g.lineWidth = 3; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64 + 32, 128); g.lineTo(i * 64, 256); g.stroke(); }
 });
 /** goal net: white diamond mesh on alpha, 256 */
-export const netTex = () => ctex("net9", 256, 256, (g) => {
-  g.clearRect(0, 0, 256, 256); g.strokeStyle = "rgba(250,250,245,.95)"; g.lineWidth = 3;
-  for (let i = -8; i <= 16; i++) { g.beginPath(); g.moveTo(i * 16, 0); g.lineTo(i * 16 + 256, 256); g.stroke(); g.beginPath(); g.moveTo(i * 16, 256); g.lineTo(i * 16 + 256, 0); g.stroke(); }
+export const netTex = () => ctex("net10", 128, 128, (g) => {
+  g.clearRect(0, 0, 128, 128); g.strokeStyle = "rgba(255,255,255,.9)"; g.lineWidth = 5; g.lineCap = "round";
+  for (let i = -4; i <= 8; i++) { g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32 + 128, 128); g.stroke(); g.beginPath(); g.moveTo(i * 32, 128); g.lineTo(i * 32 + 128, 0); g.stroke(); }
 });
 /** chain-link fence, 256 */
 export const fenceTex = () => ctex("fence9", 256, 256, (g) => {

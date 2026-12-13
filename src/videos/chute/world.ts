@@ -63,17 +63,17 @@ export class World {
     const post = lam("post9", () => ({ map: wood("post9", { light: "#f2eee4", dark: "#bdb7a6", planks: 1 }), color: "#ffffff" })), x = side * GOALX;
     for (const z of [-GOAL_HW, GOAL_HW]) { B(b, post, x - 0.07, 0, z - 0.07, x + 0.07, GOAL_H, z + 0.07); B(b, post, x - 0.05 + side * GOAL_D, 0, z - 0.05, x + 0.05 + side * GOAL_D, GOAL_H - 0.5, z + 0.05); B(b, post, Math.min(x, x + side * GOAL_D), GOAL_H - 0.5, z - 0.03, Math.max(x, x + side * GOAL_D), GOAL_H - 0.44, z + 0.03); }
     B(b, post, x - 0.07, GOAL_H - 0.07, -GOAL_HW, x + 0.07, GOAL_H + 0.07, GOAL_HW);
-    const netM = lam("net9", () => ({ map: SC.netTex(), transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, color: "#ffffff" }));
-    const nt = rep(netM.map!, 14, 5);
-    const nm = lam("net9r", () => ({ map: nt, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide }));
+    const nt = rep(SC.netTex(), 7, 3);
+    const nm = new THREE.MeshBasicMaterial({ map: nt, transparent: true, opacity: 0.8, alphaTest: 0.05, side: THREE.DoubleSide, depthWrite: false, color: "#eef2f6" });
     const xb = x + side * GOAL_D;
-    for (const z of [-GOAL_HW, GOAL_HW]) { const g = new THREE.PlaneGeometry(GOAL_D, GOAL_H - 0.5, 4, 3); b.add(g, nm, at((x + xb) / 2, (GOAL_H - 0.5) / 2, z, Math.PI / 2)); void g; }
-    const top = new THREE.PlaneGeometry(GOAL_D, 2 * GOAL_HW, 5, 8); b.add(top, nm, at((x + xb) / 2, GOAL_H - 0.25, 0, Math.PI / 2, -Math.PI / 2 + 0.28));
+    const mk = (g: THREE.BufferGeometry, m: THREE.Matrix4) => { const o = new THREE.Mesh(g, nm); o.applyMatrix4(m); o.layers.set(NOINK); o.castShadow = false; this.pitch.add(o); return o; };
+    for (const z of [-GOAL_HW, GOAL_HW]) mk(new THREE.PlaneGeometry(GOAL_D, GOAL_H - 0.5, 4, 3), at((x + xb) / 2, (GOAL_H - 0.5) / 2, z, Math.PI / 2));
+    mk(new THREE.PlaneGeometry(GOAL_D, 2 * GOAL_HW, 5, 8), at((x + xb) / 2, GOAL_H - 0.25, 0, Math.PI / 2, -Math.PI / 2 + 0.28));
     if (side > 0) {
       const g = new THREE.PlaneGeometry(2 * GOAL_HW, GOAL_H - 0.5, 18, 10);
-      this.net = new THREE.Mesh(g, nm); this.net.position.set(xb, (GOAL_H - 0.5) / 2, 0); this.net.rotation.y = -Math.PI / 2; this.net.castShadow = false; this.pitch.add(this.net);
+      this.net = new THREE.Mesh(g, nm); this.net.position.set(xb, (GOAL_H - 0.5) / 2, 0); this.net.rotation.y = -Math.PI / 2; this.net.castShadow = false; this.net.layers.set(NOINK); this.pitch.add(this.net);
       this.netBase = Float32Array.from(g.attributes.position.array as Float32Array);
-    } else b.add(new THREE.PlaneGeometry(2 * GOAL_HW, GOAL_H - 0.5, 4, 3), nm, at(xb, (GOAL_H - 0.5) / 2, 0, -Math.PI / 2));
+    } else mk(new THREE.PlaneGeometry(2 * GOAL_HW, GOAL_H - 0.5, 4, 3), at(xb, (GOAL_H - 0.5) / 2, 0, -Math.PI / 2));
   }
   private buildPitch() {
     const b = new Batch(), G = this.pitch;
