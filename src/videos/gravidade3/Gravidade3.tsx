@@ -113,7 +113,7 @@ const ThumbTitle: React.FC<{ size: number; top: number; lines?: [string, string]
 );
 export const Gravidade3Short: React.FC = () => {
   const f = storyF(useCurrentFrame());
-  const thumb = !!(getInputProps() as { thumb?: boolean }).thumb;
+  const thumb = !!(getInputProps() as { thumb?: boolean }).thumb, clean = !!(getInputProps() as { clean?: boolean }).clean;
   const kit = useKit();
   if (!kit) return null;
   const dip = dipAt(f);
@@ -123,7 +123,7 @@ export const Gravidade3Short: React.FC = () => {
       {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} kit={kit} alpha={l.alpha} />)}
       {dip > 0.01 && <AbsoluteFill style={{ background: "#fff4e0", opacity: dip }} />}
       {black > 0 && <AbsoluteFill style={{ background: "#000000", opacity: black }} />}
-      {thumb ? <ThumbTitle size={104} top={150} /> : <Captions />}
+      {clean ? null : thumb ? <ThumbTitle size={104} top={150} /> : <Captions />}
     </AbsoluteFill>
   );
 };
