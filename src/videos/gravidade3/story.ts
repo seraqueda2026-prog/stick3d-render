@@ -120,7 +120,7 @@ const C8 = (f: number): Shot => { const u = U(f, 342, 402), h = H(8, f), a = -0.
 // 9 (13.4-14.9 s) FOREST: low angle, trunks tear out of the ground with root balls
 const C9 = (f: number): Shot => { const h = H(9, f), u = U(f, 402, 446); return { pos: add(h, [-1.6 + 1.2 * u, -0.5, 6.4 - 0.8 * u]), look: add(h, [0.2, 1.2 + 0.6 * u, -4]), fov: 56 - 4 * u, roll: 0.06 - 0.09 * u }; };
 // 10 (14.9-16.7 s): ground level looking up: earth and rocks rise like reverse rain, hero from behind swimming up
-const C10 = (f: number): Shot => { const h = H(10, f), u = U(f, 446, 502); return { pos: add(h, [1.0 - 1.2 * u, -4.2 + 0.3 * u, 6.6 - 1.0 * u]), look: add(h, [0, 2.2 + 1.2 * u, -2]), fov: 60 - 6 * u, roll: -0.05 + 0.1 * u }; };
+const C10 = (f: number): Shot => { const h = H(10, f), u = U(f, 446, 502); return { pos: ((q: V3): V3 => [q[0], Math.max(0.7, q[1]), q[2]])(add(h, [1.0 - 1.2 * u, -4.2 + 0.3 * u, 6.6 - 1.0 * u])), look: add(h, [0, 2.2 + 1.2 * u, -2]), fov: 60 - 6 * u, roll: -0.05 + 0.1 * u }; };
 // 11 (16.7-18.9 s): wide: trees, soil, stones rising, hero spinning in the foreground
 const C11 = (f: number): Shot => { const h = H(11, f), u = U(f, 502, 566); return { pos: add(h, [-2.0 + 4.0 * glide(u), -1.0 + 1.5 * u, 8.6 - 2.4 * u]), look: add(h, [0.5, 2.6 + 1.6 * u, -3]), fov: 54 - 4 * u, roll: 0.05 - 0.08 * u }; };
 // 12 (18.9-20.7 s) TOWER: low and tilted up the glass tower while it creaks, hero in front, camera shaking
