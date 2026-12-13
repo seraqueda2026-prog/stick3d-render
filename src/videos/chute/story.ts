@@ -157,7 +157,7 @@ const C: Record<number, (f: number) => Shot> = {
   // 2 flexing: low 3/4
   2: (f) => { const u = U(f, 48, 111), h = H(2, f); return { pos: [-7.5 + 0.9 * u, 0.85, -2.9 + 0.5 * u], look: add(h, [0, 1.0, 0]), fov: 38 - 3 * u, roll: -0.03 + 0.04 * u }; },
   // 3 DIA 1: side tracking of the run-up and the weak kick
-  3: (f) => { const t = T(f), h = H(3, f), cx = lerp(-6.4, -3.9, glide(U(f, 111, 201))), u = U(f, 111, 201); void t; return { pos: [cx + 0.2, 0.85 + 0.1 * u, 4.5 - 0.5 * u], look: [cx + 0.7 + 0 * h[0], 0.95, 0], fov: 38 - 2 * u, roll: 0.0 }; },
+  3: (f) => { const t = T(f), h = H(3, f), cx = h[0] + 0.1, u = U(f, 111, 201); void t; return { pos: [cx + 0.2, 0.85 + 0.1 * u, 5.6 - 0.5 * u], look: [cx + 0.6, 0.95, 0], fov: 38 - 2 * u, roll: 0.0 }; },
   // 4 DIA 3: from behind, the hero runs up and the ball sails over everybody
   4: (f) => {
     const t = T(f), h = H(4, f), u = U(f, 201, 300), k = smooth(Ut(t, 8.32, 9.0)), ball = mainBall(t).p;
@@ -183,7 +183,7 @@ const C: Record<number, (f: number) => Shot> = {
   // 10 DIA 10: the big kick, 3/4 side view of the run-up, then the camera tilts up with the ball
   10: (f) => {
     const t = T(f), h = H(10, f), k = smooth(Ut(t, 20.45, 20.95)), u = U(f, 567, 635);
-    const cx = lerp(-7.2, -4.6, glide(U(f, 567, 612)));
+    const cx = h[0] - 0.1;
     return { pos: [cx + 2.2, 0.85 + 0.35 * k, 5.0 - 0.3 * u], look: [cx + 1.0 + 0.5 * k + 0 * h[0], lerp(1.0, 3.2, k), 0], fov: 46 + 8 * k, roll: 0.02 - 0.04 * k };
   },
   // 11 SKY: the plane crosses the frame, the ball shoots through, the plane banks away

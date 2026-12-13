@@ -8,7 +8,7 @@ import {
   Pen, bodyFront, bodySide, fxBurst, fxStars, fxCreak, fxShadow, fxContact, fxPuff, fxSplash, fxRing, SKINS, INK, mix,
   Outfit, Expr, FrontOpts, SideOpts, Prop,
 } from "./toon";
-import { FPS, ALL, smooth, clamp01, V3, easeOut, lerp, heroAt, ballsAt, Ball, W, KICK7, HOLE, GOALX, GOAL_HW, WALLX, PXS, planePos, planeRoll, EARTH } from "./story";
+import { FPS, ALL, smooth, clamp01, V3, easeOut, lerp, heroAt, camAt, ballsAt, Ball, W, KICK7, HOLE, GOALX, GOAL_HW, WALLX, PXS, planePos, planeRoll, EARTH } from "./story";
 import { HEROF, CIVIS } from "./elenco";
 import { LIGHTS } from "./lights";
 import { NOINK } from "./ink";
@@ -576,7 +576,7 @@ const s2 = (cam: CamInfo, out: Stage, t: number) => {
   const arms: A4 = t < 2.1 ? [0.2, 1.0, 0.2, 1.0] : [0.85, 0.05 - 0.05 * pul, 0.85, 0.05 - 0.05 * pul];
   const crouch = sm(t, 1.85, 2.15) * (1 - sm(t, 2.15, 2.3));
   putC(cam, out, HERO_W, [h[0], 0.84 - 0.06 * crouch + 0.04 * pul, h[2]], t, { expr: t < 2.0 ? "stern" : "grit", hands: arms, tilt: 4 * sm(t, 3.2, 3.6) - 2 * pul, sx: 1 + 0.07 * pul, sy: 1 + 0.03 * pul, blink: 0 });
-  for (const [t0, s] of [[2.2, 1.1], [2.72, 1.3], [3.28, 1.6]] as const) { burst(out, t, t0, h[0], 1.25, h[2], s, "#ffd23a", 0.35); sparksAt(out, t, t0, [h[0], 1.1, h[2]], 1.0, 0.35); }
+  // (no radial burst cards: they crossed the face)
   fr(cam, out, 3, 1.5, 2.2, t, { expr: "smile", prop: hnd([0.2, 1.0, 0.2, 1.0]), headTilt: 4 * osc(t, 0.7) });
   fr(cam, out, 1, 2.6, -2.6, t, { expr: "grin", prop: hnd([0.2, 1.0, 0.2, 1.0]) });
 };
@@ -718,11 +718,18 @@ const ringG = (out: Stage, t: number, t0: number, x: number, z: number, s: numbe
   const u = q((t - t0) / dur, 20);
   fxAt(out, `rgW${u}`, 600, 600, (p) => { const g = p.g; for (let k = 0; k < 3; k++) { const v = u - k * 0.1; if (v <= 0 || v >= 1) continue; g.beginPath(); g.arc(300, 300, 30 + 260 * v, 0, TAU); g.strokeStyle = `rgba(255,${k ? 235 : 250},${k ? 190 : 235},${(0.95 * (1 - v)).toFixed(3)})`; g.lineWidth = 18 * (1 - v) + 3; g.stroke(); } }, x, 0.06, z, s, s, 0, { soft: true, flat: true });
 };
+/** small hero in the corner of a hero-less shot (looking toward the ball), placed in front of the lens */
+const peek = (cam: CamInfo, out: Stage, id: number, t: number, d: number, dx: number, dy: number, sc: number, expr: Expr, hands: A4) => {
+  const c = camAt(id, Math.round(t * FPS)), f = new THREE.Vector3(c.look[0] - cam.pos.x, c.look[1] - cam.pos.y, c.look[2] - cam.pos.z).normalize();
+  const p: V3 = [cam.pos.x + f.x * d + cam.right.x * dx, cam.pos.y + f.y * d + dy, cam.pos.z + f.z * d + cam.right.z * dx];
+  putC(cam, out, HERO_W, p, t, { expr, hands, scale: sc, noBlob: true, blink: 0 });
+};
 /** 11: the plane dodges the ball */
 const s11 = (cam: CamInfo, out: Stage, t: number) => {
   const p = planePos(t), b = ballsAt(11, t)[0];
   if (b.vis) streak(cam, out, b.p, b.v, 30, 2.5, 1.3);
   icon(out, "😱", t, 21.5, 22.4, p[0] + 4, p[1] + 5.5, p[2] + 2, 4.0);
+  peek(cam, out, 11, t, 26, -4.2, -4.8, 1.7, t < 21.6 ? "shock" : "gasp", [0.25, 1.0, 0.25, 1.0]);
   if (t > 21.55 && t < 21.9) burst(out, t, 21.55, b.p[0], b.p[1], b.p[2] + 1, 7, "#ffffff", 0.35);
 };
 /** 12: the ball leaves the planet */
@@ -730,6 +737,7 @@ const s12 = (cam: CamInfo, out: Stage, t: number) => {
   const b = ballsAt(12, t)[0];
   streak(cam, out, b.p, b.v, 90, 6, 1.3);
   glowC(out, [255, 255, 255], b.p[0], b.p[1], b.p[2], 14);
+  peek(cam, out, 12, t, 60, -14, -17, 3.0, t < 24.6 ? "smile" : "laugh", t < 24.6 ? [0.5, 0.6, 0.5, 0.6] : [0.5, -0.95, 0.5, -0.95]);
   icon(out, "👋", t, 24.6, 25.3, PXS.space + 20, 130, -300, 22);
 };
 /** 13: it comes back in flames; the hero waits, then looks up */
