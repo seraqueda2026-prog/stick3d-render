@@ -26,6 +26,7 @@ import { Gravidade3Short, GRAVIDADE3_FRAMES } from "./videos/gravidade3/Gravidad
 import { ChuteShort, CHUTE_FRAMES } from "./videos/chute/Chute";
 import { PorteiroShort, PORTEIRO_FRAMES } from "./videos/porteiro/Porteiro";
 import { IlhaShort, ILHA_FRAMES } from "./videos/ilha/Ilha";
+import { MentirasShort, MENTIRAS_FRAMES } from "./videos/mentiras/Mentiras";
 import { DinoSheet } from "./videos/meteoro/DinoSheet";
 import { MarcaBanner, MarcaPerfil, MarcaAgua } from "./videos/imortal/Marca";
 export const RemotionRoot: React.FC = () => (<>
@@ -58,6 +59,7 @@ export const RemotionRoot: React.FC = () => (<>
   <Composition id="Flash2Cartoon" component={Flash2Short} durationInFrames={FLASH2_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Gravidade3Cartoon" component={Gravidade3Short} durationInFrames={GRAVIDADE3_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="PorteiroCartoon" component={PorteiroShort} durationInFrames={PORTEIRO_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="MentirasCartoon" component={MentirasShort} durationInFrames={MENTIRAS_FRAMES} fps={24} width={1080} height={1920} />
   <Composition id="IlhaCartoon" component={IlhaShort} durationInFrames={ILHA_FRAMES} fps={24} width={1920} height={1080} />
   <Composition id="ChuteCartoon" component={ChuteShort} durationInFrames={CHUTE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="DinoSheet" component={DinoSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
