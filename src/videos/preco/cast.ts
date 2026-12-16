@@ -471,7 +471,7 @@ const fxCase = (p: Pen) => {
 };
 /** the suitcase hanging from Julia's screen-right hand (or on the floor beside her) */
 const suitcase = (out: Stage, cam: CamInfo, x: number, z: number, floor = false) => {
-  const hx = x + cam.right.x * 0.27, hz = z + cam.right.z * 0.27;
+  const o = floor ? -0.55 : 0.27, hx = x + cam.right.x * o, hz = z + cam.right.z * o;
   fxAt(out, "case", 300, 300, fxCase, hx, floor ? 0.3 : 0.4, hz + (floor ? 0.0 : -0.02), 0.55, 0.55);
 };
 /** a number that steps through values: [time, value][], flashes red on each step */
@@ -539,7 +539,7 @@ const GIRL_H: V3 = [XB - 0.42, 0, HZ], HERO_HM: V3 = [XB + 0.42, 0, HZ];
 /** 9: at home Julia tells her day */
 const s9 = (cam: CamInfo, out: Stage, t: number) => {
   put(cam, out, JUL, GIRL_H[0], GIRL_H[2], t, { expr: talk(t, W.CASA + 0.6, W.OLHANDO, "smile", "grin"), prop: hnd([0.35, 0.6, 0.25, 0.9 - 0.3 * Math.max(0, osc(t, 1.3))]), headTilt: 4 * osc(t, 0.7) });
-  num(out, GIRL_H[0], NUM_Y, GIRL_H[2], 2e6, GOLD, 0.9);
+  num(out, GIRL_H[0] + 0.05, NUM_Y, GIRL_H[2], 2e6, GOLD, 0.62);
   put(cam, out, HERO_W, HERO_HM[0], HERO_HM[2], t, { expr: "neutral", prop: hnd(DOWN), look: -0.3, headTilt: 2 });
 };
 /** 10: you answer, eyes on the top of her head: the camera tilts up to her number */
@@ -596,20 +596,20 @@ const PAIR: [number, number] = [XD - 0.59, XD + 0.59], PZ = PZ0;
 /** 18: you close your eyes and take her hand: her number fades out */
 const s18 = (cam: CamInfo, out: Stage, t: number) => {
   const k = sm(t, W.VFECHA + 0.3, W.SEGURA + 0.2);
-  put(cam, out, HERO_W, PAIR[0], PZ, t, { expr: "smile_closed", blink: 1, prop: hnd([0.2, 1.0, 0.9 * k + 0.2 * (1 - k), 0.9 + 0.1 * (1 - k)]), headTilt: 2 });
-  put(cam, out, JUL, PAIR[1], PZ, t, { expr: t < W.SEGURA ? "plead" : "smile", prop: hnd([0.9 * k + 0.2 * (1 - k), 0.9 + 0.1 * (1 - k), 0.2, 1.0]), headTilt: 3 });
+  put(cam, out, HERO_W, PAIR[0], PZ, t, { expr: "smile_closed", blink: 1, prop: hnd([0.9 * k + 0.2 * (1 - k), 0.9 + 0.1 * (1 - k), 0.2, 1.0]), headTilt: 2 });
+  put(cam, out, JUL, PAIR[1], PZ, t, { expr: t < W.SEGURA ? "plead" : "smile", prop: hnd([0.2, 1.0, 0.9 * k + 0.2 * (1 - k), 0.9 + 0.1 * (1 - k)]), headTilt: 3 });
   suitcase(out, cam, PAIR[1], PZ, k > 0.5);
   if (t < W.SEGURA + 0.6) num(out, PAIR[1], NUM_Y, PZ, 0, GOLD, 0.9 * (1 - sm(t, W.SEGURA, W.SEGURA + 0.6)));
 };
 /** 19: you do not know what she is worth: her number is gone (empty space above her head) */
 const s19 = (cam: CamInfo, out: Stage, t: number) => {
-  put(cam, out, JUL, DJ[0], DJ[2], t, { expr: "smile", prop: hnd([0.9, 0.9, 0.2, 1.0]), headTilt: 3 * osc(t, 0.4) });
+  put(cam, out, JUL, DJ[0], DJ[2], t, { expr: "smile", prop: hnd(DOWN), headTilt: 3 * osc(t, 0.4) });
   suitcase(out, cam, DJ[0], DJ[2], true);
 };
 /** 20: she stays (symmetrical closing frame, no number) */
 const s20 = (cam: CamInfo, out: Stage, t: number) => {
-  put(cam, out, HERO_W, PAIR[0], PZ, t, { expr: "smile", prop: hnd([0.2, 1.0, 0.9, 0.9]), headTilt: 2 });
-  put(cam, out, JUL, PAIR[1], PZ, t, { expr: "smile", prop: hnd([0.9, 0.9, 0.2, 1.0]), headTilt: 3 });
+  put(cam, out, HERO_W, PAIR[0], PZ, t, { expr: "smile", prop: hnd([0.9, 0.9, 0.2, 1.0]), headTilt: 2 });
+  put(cam, out, JUL, PAIR[1], PZ, t, { expr: "smile", prop: hnd([0.2, 1.0, 0.9, 0.9]), headTilt: 3 });
   suitcase(out, cam, PAIR[1], PZ, true);
 };
 void easeOut; void handW; void putC; void putSideY; void sayW; void say; void cal; void puff; void tremble; void old; void L2; void glowAt; void kickPose; void life; void fxHeart; void fxGerms; void easeOutQ; void fxBubbles; void LIGHTS; void viewOf; void SWAPS; void tw; void lerp; void ALL; void glowC; void ticks; void burst;

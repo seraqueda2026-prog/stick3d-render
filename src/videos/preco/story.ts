@@ -75,7 +75,7 @@ const C: Record<number, (t: number) => Shot> = {
   6: (t) => ({ pos: [-0.2, 1.5, 0.5 + 0.4 * Ut(t, W.VP, W.ELE)], look: [0.05, 1.55, LZ], fov: 42 }),
   7: (t) => ({ pos: [0.1, 1.5, lerp(0.5, 0.9, Ut(t, W.ELE, W.MESMO))], look: [0, 1.5, LZ], fov: 38 }),
   8: (t) => { const u = g(t, W.MESMO, W.N5 - 0.3); return { pos: [0.05, 1.5, 0.6], look: [0, lerp(1.45, 1.85, u), LZ], fov: lerp(38, 42, u) }; },
-  9: (t) => ({ pos: [XB, 1.5, lerp(-1.5, -1.1, Ut(t, W.CASA, W.OLHANDO))], look: [XB, 1.45, HZ], fov: 44 }),
+  9: (t) => ({ pos: [XB, 1.5, lerp(-2.0, -1.6, Ut(t, W.CASA, W.OLHANDO))], look: [XB, 1.45, HZ], fov: 46 }),
   10: (t) => { const u = g(t, W.OLHANDO, W.PARA); return { pos: [XB - 0.1, 1.5, -0.9], look: [XB - 0.42, lerp(1.5, 1.95, u), HZ], fov: 42 }; },
   11: (t) => ({ pos: [XB - 0.42, 1.6, lerp(-1.0, -0.6, Ut(t, W.PARA, W.NOITE))], look: [XB - 0.42, 1.75, HZ], fov: 36 }),
   12: (t) => ({ pos: [0.1, 1.5, 0.5 + 0.3 * Ut(t, W.NOITE, W.CORRE)], look: [0.0, 1.7, LZ], fov: 38 }),
