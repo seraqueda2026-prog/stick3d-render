@@ -2,9 +2,8 @@
 // ground, barracks, TV studio, theatre). update(id, f, camera) poses sky, light, shot camera and the cast for shot `id`
 // at frame f (pure function of id + f). Skill engine: two-tone shade, cardShade, ink. Interiors are open-top dollhouses.
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { staticFile } from "remotion";
 import { Batch, boxGeo, V, lam, Kit, prop } from "./build";
+import { loadKenney, kp } from "./kenney";
 import { ctex, grassHD, cloudHD, beam, planks } from "./paint";
 import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
@@ -13,15 +12,18 @@ import { Pool, Actor, Fx, stage, OFFICE_SEATS, SEATS, SCREENS, doorOpen } from "
 import { FPS, SHOTS, camAt, ShotDef, V3, SX, OUTDOOR, LAVA_AT, PUDDLE_AT, TVS, LB, BK, ST, smooth, clamp01 } from "./story";
 
 const KENNEY = ["tree_oak", "tree_default", "tree_detailed", "tree_fat", "tree_cone", "plant_bushLarge", "plant_bushDetailed", "plant_bush", "lantern", "stall-bench"];
-let kitP: Promise<Kit> | null = null;
-export const loadKit = () => {
-  if (!kitP) {
-    const loader = new GLTFLoader();
-    kitP = Promise.all(KENNEY.map((n) => loader.loadAsync(staticFile(`bridge/kenney/${n}.glb`)).then((g) => [n, g.scene] as const).catch(() => { console.log("kenney model missing: " + n); return [n, null] as const; })))
-      .then((list) => Object.fromEntries(list.filter((e) => e[1]).map(([n, s]) => [n, s!])) as Kit);
-  }
-  return kitP;
+const KP = {
+  furn: ["desk", "chairModernCushion", "chairCushion", "chairDesk", "books", "computerScreen", "computerKeyboard", "bookcaseClosed", "pottedPlant", "loungeSofa", "lampRoundFloor", "laptop"].map((n) => "furniture-kit/" + n),
+  cars: ["taxi", "police", "sedan", "van", "suv"].map((n) => "car-kit/" + n),
+  race: ["barrierRed", "barrierWhite", "lightPostLarge", "flagRed", "grandStandCovered"].map((n) => "racing-kit/" + n),
+  road: ["construction-barrier", "construction-cone", "light-square", "traffic-light"].map((n) => "city-kit-roads/" + n),
+  blocks: ["pillar-long"].map((n) => "road-block-kit/" + n),
+  com: ["building-a", "building-c", "building-d", "building-skyscraper-a", "building-skyscraper-b", "building-skyscraper-c", "detail-awning-wide"].map((n) => "city-kit-commercial/" + n),
+  sub: ["building-type-a", "building-type-c", "fence", "tree-large"].map((n) => "city-kit-suburban/" + n),
+  ind: ["building-a", "building-b", "building-c", "shipping-container-a", "water-tower"].map((n) => "city-kit-industrial/" + n),
 };
+let kitP: Promise<Kit> | null = null;
+export const loadKit = () => (kitP ??= loadKenney([...KENNEY, ...Object.values(KP).flat()]));
 
 // ---------------- painted textures (our own) ----------------
 const speckle = (g: CanvasRenderingContext2D, r: () => number, w: number, h: number, n: number, a = 0.07, s = 3) => {
@@ -173,6 +175,7 @@ export class World {
       paving: tex("pavingY", () => marbleTex("pavT", "#c9c0ae", "#bfb6a3")),
     };
     const b = new Batch();
+    const F = "furniture-kit/", CK = "city-kit-commercial/", IK = "city-kit-industrial/", RK = "city-kit-roads/", CA = "car-kit/";
     const box = (m: THREE.Material, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, tile = 0) => b.add(boxGeo(V(x0, y0, z0), V(x1, y1, z1), tile, true), m);
     /** open-top dollhouse room: floor, back + side walls, skirting. Walls 0.25 m thick, tile 3 m */
     const room = (sx: number, x0: number, x1: number, z0: number, z1: number, h: number, floor: THREE.Material, wall: THREE.Material, skirt = "#c9bda3") => {
@@ -182,7 +185,7 @@ export class World {
       box(wall, sx + x1, 0, z0, sx + x1 + 0.25, h, z1, 3);
       box(col(skirt), sx + x0, 0, z0, sx + x1, 0.14, z0 + 0.06); box(col(skirt), sx + x0, 0, z0, sx + x0 + 0.06, 0.14, z1); box(col(skirt), sx + x1 - 0.06, 0, z0, sx + x1, 0.14, z1);
     };
-    const pot = (x: number, z: number, h: number) => { box(col("#b5653f"), x - 0.22, 0, z - 0.22, x + 0.22, 0.35, z + 0.22); prop(b, kit, "plant_bushLarge", x, 0.35, z, h); };
+    const pot = (x: number, z: number, h: number) => kp(b, kit, F + "pottedPlant", x, 0, z, h * 0.8, 0, () => { box(col("#b5653f"), x - 0.22, 0, z - 0.22, x + 0.22, 0.35, z + 0.22); prop(b, kit, "plant_bushLarge", x, 0.35, z, h); });
     b.add(quadUp(-300, 1000, -400, 400, 650, 400, -0.12), M.grass);
 
     // ======== OFFICE ========
@@ -191,25 +194,30 @@ export class World {
       room(sx, -7, 7, -9, 5, h, M.carpet, tex("wallOffice", () => paintTex("wallOfficeT", "#e2d8c0"), 1, 1));
       b.add(wallFace("+z", -8.98, sx - 7, sx + 7, 0, h), lam("winOffice", () => ({ map: windowWall("winOfficeT", 14, 3.5, 3, 2.2, "#e2d8c0") })));
       const T = { x0: -1.7, x1: 1.7, z0: -3.7, z1: -2.3 };
-      box(M.wood, sx + T.x0, 0.7, T.z0, sx + T.x1, 0.76, T.z1, 1);
-      box(col("#6a4a30"), sx - 1.2, 0, -3.3, sx + 1.2, 0.7, -2.7);
+      const zc = (T.z0 + T.z1) / 2;
+      kp(b, kit, F + "desk", sx - 0.85, 0, zc, 0.76, 0, () => { box(M.wood, sx + T.x0, 0.7, T.z0, sx + T.x1, 0.76, T.z1, 1); box(col("#6a4a30"), sx - 1.2, 0, -3.3, sx + 1.2, 0.7, -2.7); });
+      kp(b, kit, F + "desk", sx + 0.85, 0, zc, 0.76);
       const grey = col("#9aa3ad"), dark = col("#2a2f3a");
-      for (const [x, z, c1] of [[-0.9, -2.6, "#f4f1ea"], [0.8, -3.3, "#f4f1ea"], [-0.2, -3.45, "#d9534f"], [1.2, -2.5, "#3f6fb5"]] as const) box(col(c1), sx + x - 0.16, 0.76, z - 0.11, sx + x + 0.16, 0.775, z + 0.11);
+      for (const [x, z, c1] of [[-0.9, -2.6, "#f4f1ea"], [0.8, -3.3, "#f4f1ea"], [-0.2, -3.45, "#d9534f"], [1.2, -2.5, "#3f6fb5"]] as const)
+        kp(b, kit, F + "books", sx + x, 0.76, z, 0.2, x * 3, () => box(col(c1), sx + x - 0.16, 0.76, z - 0.11, sx + x + 0.16, 0.775, z + 0.11));
+      kp(b, kit, F + "laptop", sx - 0.45, 0.76, -3.4, 0.3, 0);
       for (const [x, z] of [[-1.35, -2.6], [1.4, -3.4], [0.2, -2.5]] as const) box(col("#e8e2d4"), sx + x - 0.05, 0.76, z - 0.05, sx + x + 0.05, 0.87, z + 0.05);
       box(dark, sx - 0.7, 0.76, -3.55, sx - 0.25, 0.79, -3.25); box(dark, sx - 0.7, 0.79, -3.58, sx - 0.25, 1.06, -3.55);
-      for (const [x, z] of OFFICE_SEATS) {
+      for (const [x, z] of OFFICE_SEATS) kp(b, kit, F + "chairModernCushion", sx + x, 0, z, 1.0, 0, () => {
         box(col("#5a6a8a"), sx + x - 0.26, 0.4, z - 0.26, sx + x + 0.26, 0.46, z + 0.26);
         box(col("#5a6a8a"), sx + x - 0.26, 0.46, z - 0.32, sx + x + 0.26, 0.98, z - 0.26);
         box(grey, sx + x - 0.03, 0, z - 0.03, sx + x + 0.03, 0.4, z + 0.03);
-      }
+      });
       // side desks with monitors, cabinets, whiteboard, plants
       for (const [x, z] of [[-5.6, -6.8], [5.6, -6.8], [-5.6, -1.2], [5.6, -1.2]] as const) {
-        box(M.wood, sx + x - 1.0, 0.7, z - 0.4, sx + x + 1.0, 0.76, z + 0.4, 1); box(col("#7a5c3e"), sx + x - 0.95, 0, z - 0.35, sx + x - 0.45, 0.7, z + 0.35);
-        box(dark, sx + x - 0.3, 0.76, z - 0.25, sx + x + 0.3, 1.18, z - 0.18);
+        kp(b, kit, F + "desk", sx + x, 0, z, 0.76, 0, () => { box(M.wood, sx + x - 1.0, 0.7, z - 0.4, sx + x + 1.0, 0.76, z + 0.4, 1); box(col("#7a5c3e"), sx + x - 0.95, 0, z - 0.35, sx + x - 0.45, 0.7, z + 0.35); });
+        kp(b, kit, F + "computerScreen", sx + x, 0.76, z - 0.15, 0.5, 0, () => box(dark, sx + x - 0.3, 0.76, z - 0.25, sx + x + 0.3, 1.18, z - 0.18));
+        kp(b, kit, F + "computerKeyboard", sx + x, 0.76, z + 0.12, 0.05);
       }
       box(col("#f7f5ef"), sx - 3.0, 1.0, -8.98, sx + 3.0, 2.4, -8.93); box(col("#3b4352"), sx - 3.05, 0.95, -8.99, sx + 3.05, 1.0, -8.9);
       for (const [x, y, c1] of [[-2.2, 1.9, "#d9534f"], [-0.8, 1.6, "#3f6fb5"], [0.9, 2.0, "#e8c45a"], [2.2, 1.5, "#4c8c4a"]] as const) box(col(c1), sx + x - 0.4, y - 0.25, -8.93, sx + x + 0.4, y + 0.25, -8.91);
-      box(col("#8f98a3"), sx + 6.2, 0, -4.2, sx + 6.9, 1.5, -2.8);
+      kp(b, kit, F + "bookcaseClosed", sx + 6.5, 0, -3.5, 1.6, -Math.PI / 2, () => box(col("#8f98a3"), sx + 6.2, 0, -4.2, sx + 6.9, 1.5, -2.8));
+      kp(b, kit, F + "lampRoundFloor", sx - 6.3, 0, -5.0, 1.7); kp(b, kit, F + "bookcaseClosed", sx - 6.5, 0, -3.5, 1.6, Math.PI / 2);
       for (const [x, z, hh] of [[-6.3, -8.3, 1.5], [6.3, -8.3, 1.4], [-6.4, 3.8, 1.3], [6.3, 3.6, 1.5], [-3.6, -8.4, 1.1]] as const) pot(sx + x, z, hh);
     }
     // ======== LIVING ROOM (TV) ========
@@ -252,7 +260,8 @@ export class World {
       box(col("#7a5c3e"), sx - 3.4, 0, -6.6, sx - 1.8, 1.05, -6.0, 1); box(col("#efe6d2"), sx - 3.45, 1.05, -6.65, sx - 1.75, 1.1, -5.95);
       box(col("#2a2f3a"), sx - 3.0, 1.1, -6.55, sx - 2.4, 1.5, -6.5);
       for (const x of [-5.2, 5.2]) box(col("#e6e0d2"), sx + x - 0.3, 0, -8.6, sx + x + 0.3, h, -8.0);
-      prop(b, kit, "stall-bench", sx + 4.2, 0, -3.5, 0.75, Math.PI / 2);
+      kp(b, kit, F + "loungeSofa", sx + 4.4, 0, -3.5, 0.9, -Math.PI / 2, () => prop(b, kit, "stall-bench", sx + 4.2, 0, -3.5, 0.75, Math.PI / 2));
+      kp(b, kit, F + "computerScreen", sx - 2.6, 1.1, -6.3, 0.45); kp(b, kit, F + "lampRoundFloor", sx - 4.4, 0, -6.3, 1.5);
       pot(sx - 6.2, -8.3, 1.5); pot(sx + 6.2, -8.3, 1.5); pot(sx + 3.0, -8.4, 1.2);
     }
     // ======== BANK ========
@@ -276,6 +285,9 @@ export class World {
       for (const [x, z] of [[-1.9, -4.5], [1.9, -4.5]] as const) prop(b, kit, "lantern", sx + x, C.h + 0.06, z + 0.6, 0.45);
       box(col("#e8c45a"), sx - 2.2, C.h + 0.06, -4.2, sx - 1.8, C.h + 0.16, -4.0); box(col("#e8c45a"), sx - 2.15, C.h + 0.16, -4.18, sx - 1.85, C.h + 0.26, -4.02);
       pot(sx - 6.3, -8.2, 1.5); pot(sx + 6.3, -2.0, 1.4); pot(sx - 6.3, -2.0, 1.4);
+      kp(b, kit, F + "computerScreen", sx + 1.9, C.h + 0.06, -4.1, 0.5); kp(b, kit, F + "computerScreen", sx - 1.2, C.h + 0.06, -4.1, 0.5); kp(b, kit, F + "books", sx + 0.4, C.h + 0.06, -4.1, 0.18);
+      // the street behind the bank: commercial blocks above the back wall
+      [["building-skyscraper-a", -9, 17], ["building-c", 0, 11], ["building-skyscraper-b", 10, 15], ["building-d", -17, 10], ["building-a", 18, 9]].forEach(([n, x, hh]) => kp(b, kit, CK + n, sx + (x as number), 0, -17, hh as number));
     }
     // ======== PARADE GROUND (yard) + BARRACKS ========
     const flag = (x: number, z: number, hgt: number) => {
@@ -300,6 +312,10 @@ export class World {
       b.add(quadUp(sx - 16, sx + 16, -15, 8, 8, 6, 0.0), M.paving);
       blockB(sx - 15, sx + 15, -21, -15, 5.5, "+z", "barrackA");
       flag(sx + 4.6, -11.5, 8);
+      [["building-skyscraper-c", -14, 20], ["building-a", -4, 13], ["building-skyscraper-a", 7, 22], ["building-d", 17, 12]].forEach(([n, x, hh]) => kp(b, kit, CK + n, sx + (x as number), 0, -27, hh as number));
+      for (const x of [-21, 21]) { kp(b, kit, IK + "building-a", sx + x, 0, -6, 6, x < 0 ? Math.PI / 2 : -Math.PI / 2); kp(b, kit, IK + "shipping-container-a", sx + x * 0.8, 0, 2, 2.6, Math.PI / 2); }
+      for (const x of [-9, -3, 3, 9]) kp(b, kit, RK + "construction-barrier", sx + x, 0, 6.5, 1.0);
+      for (const x of [-13, 13]) { kp(b, kit, RK + "light-square", sx + x, 0, -3, 6); kp(b, kit, CA + "police", sx + x * 0.75, 0, -8, 1.5, x < 0 ? 0.5 : -0.5); }
       for (const [x, z, hh, n] of [[-12, -12, 6, "tree_fat"], [12, -12.5, 6.5, "tree_oak"], [-9, -13.5, 5, "tree_default"], [9.5, -13.8, 5.5, "tree_detailed"]] as const) prop(b, kit, n, sx + x, 0, z, hh);
       for (const x of [-7, -2.4, 2.4, 7]) box(col("#a8a290"), sx + x - 0.4, 0, -14.4, sx + x + 0.4, 0.5, -14.0);
     }
@@ -310,6 +326,9 @@ export class World {
       blockB(sx - 16, sx - 9, -16, 0, 5, "+x", "barrackC");
       blockB(sx + 9, sx + 16, -16, 0, 5, "-x", "barrackD");
       flag(sx - 4.5, -12.5, 7.5); flag(sx + 4.5, -12.5, 7.5);
+      [["building-skyscraper-b", -10, 18], ["building-c", 2, 12], ["building-skyscraper-a", 12, 21]].forEach(([n, x, hh]) => kp(b, kit, CK + n, sx + (x as number), 0, -30, hh as number));
+      for (const x of [-4, 0, 4]) kp(b, kit, RK + "construction-cone", sx + x, 0, 4, 0.9);
+      kp(b, kit, CA + "van", sx + 5, 0, -3, 1.6, 0.4); kp(b, kit, CA + "suv", sx - 5, 0, -3, 1.6, -0.4);
       for (const [x, z, hh] of [[-7.5, -14.5, 5], [7.5, -14.5, 5.2]] as const) prop(b, kit, "tree_oak", sx + x, 0, z, hh);
     }
     // ======== STUDIO ========
@@ -321,7 +340,7 @@ export class World {
       box(col("#3a5fa8"), sx - 1.9, 0, -4.2, sx + 1.9, 0.78, -3.5);
       const dsg = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 0.27), unlit(sign("signNews", "REDE NACIONAL", "#c0353a", "#ffffff", 1024, 180, 110)));
       dsg.position.set(sx, 3.95, -7.9); dsg.scale.set(1.7, 1.7, 1); R.add(dsg);
-      box(col("#2a2f3a"), sx - 0.3, 0.4, -5.1, sx + 0.3, 1.1, -5.0); // chair back
+      kp(b, kit, F + "chairModernCushion", sx, 0, -5.0, 1.1, 0, () => box(col("#2a2f3a"), sx - 0.3, 0.4, -5.1, sx + 0.3, 1.1, -5.0)); // chair
       for (const s of [-1, 1]) { box(col("#2a2f3a"), sx + s * 4.6 - 0.04, 0, -5.5, sx + s * 4.6 + 0.04, 2.6, -5.42); box(col("#3a3f4c"), sx + s * 4.6 - 0.3, 2.5, -5.7, sx + s * 4.6 + 0.3, 2.9, -5.3); }
       const lamp = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.2, 1.8) });
       for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.34), lamp); m.position.set(sx + s * 4.6, 2.7, -5.29); m.layers.set(NOINK); R.add(m); }
@@ -341,11 +360,16 @@ export class World {
       for (const s of [-1, 1]) b.add(boxGeo(V(sx + s * 6.0 - 0.7, sh, -9.9), V(sx + s * 6.0 + 0.7, h, -9.3)), lam("curtainSide", () => ({ map: rep(curtainTex().clone(), 0.5, 1) })));
       box(col("#c9a24e"), sx - 6.6, h - 0.5, -10.0, sx + 6.6, h - 0.3, -9.6);
       const seat = col("#a83a3a"), metal = col("#3a3f4c");
-      for (const [x, z] of SEATS) {
+      for (const [x, z] of SEATS) kp(b, kit, F + "chairCushion", sx + x, 0, z, 0.95, Math.PI, () => {
         box(seat, sx + x - 0.3, 0.37, z - 0.24, sx + x + 0.3, 0.45, z + 0.22);
         box(seat, sx + x - 0.3, 0.45, z + 0.22, sx + x + 0.3, 0.98, z + 0.3);
         box(metal, sx + x - 0.28, 0, z - 0.2, sx + x - 0.24, 0.37, z + 0.26); box(metal, sx + x + 0.24, 0, z - 0.2, sx + x + 0.28, 0.37, z + 0.26);
-      }
+      });
+      // lava stage: cars, barriers and light posts around the crowd
+      [["taxi", -11, 3, 0.6], ["police", 11, 5, -0.7], ["sedan", -12.5, 10, -0.3], ["van", 12, 12, 0.4], ["suv", -10, 16, 0.2], ["taxi", 9.5, 17, -0.2]].forEach(([n, x, z, yw]) => kp(b, kit, CA + n, sx + (x as number), 0, z as number, 1.5, yw as number));
+      for (let x = -9; x <= 9; x += 1.8) kp(b, kit, "racing-kit/barrierRed", sx + x, 0, 19, 0.9);
+      for (const s2 of [-1, 1]) for (const z of [0, 7, 14]) { kp(b, kit, RK + "light-square", sx + s2 * 9.6, 0, z, 5, s2 * Math.PI / 2); kp(b, kit, "road-block-kit/pillar-long", sx + s2 * 8.6, 0, z + 3.5, 1.2); }
+      [-26, -16, 16, 26].forEach((x) => kp(b, kit, CK + (Math.abs(x) > 20 ? "building-skyscraper-a" : "building-skyscraper-b"), sx + x, 0, -22, 22));
       // sound towers, side LED screens and flags (open-air stage)
       for (const sd of [-1, 1]) {
         const tx = sx + sd * 8.2;
