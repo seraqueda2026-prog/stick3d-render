@@ -28,6 +28,7 @@ import { PorteiroShort, PORTEIRO_FRAMES } from "./videos/porteiro/Porteiro";
 import { IlhaShort, ILHA_FRAMES } from "./videos/ilha/Ilha";
 import { MentirasShort, MENTIRAS_FRAMES } from "./videos/mentiras/Mentiras";
 import { PrecoShort, PRECO_FRAMES } from "./videos/preco/Preco";
+import { MonstrosShort, MONSTROS_FRAMES } from "./videos/monstros/Monstros";
 import { DinoSheet } from "./videos/meteoro/DinoSheet";
 import { MarcaBanner, MarcaPerfil, MarcaAgua } from "./videos/imortal/Marca";
 export const RemotionRoot: React.FC = () => (<>
@@ -64,6 +65,7 @@ export const RemotionRoot: React.FC = () => (<>
   <Composition id="PrecoCartoon" component={PrecoShort} durationInFrames={PRECO_FRAMES} fps={24} width={1080} height={1920} />
   <Composition id="IlhaCartoon" component={IlhaShort} durationInFrames={ILHA_FRAMES} fps={24} width={1920} height={1080} />
   <Composition id="ChuteCartoon" component={ChuteShort} durationInFrames={CHUTE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="MonstrosCartoon" component={MonstrosShort} durationInFrames={MONSTROS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="DinoSheet" component={DinoSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="MarcaBanner" component={MarcaBanner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaPerfil" component={MarcaPerfil} durationInFrames={1} fps={30} width={800} height={800} defaultProps={{ canal: 0 }} />
