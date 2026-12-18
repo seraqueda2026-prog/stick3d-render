@@ -30,6 +30,7 @@ import { MentirasShort, MENTIRAS_FRAMES } from "./videos/mentiras/Mentiras";
 import { PrecoShort, PRECO_FRAMES } from "./videos/preco/Preco";
 import { MonstrosShort, MONSTROS_FRAMES } from "./videos/monstros/Monstros";
 import { Mentiras2Short, MENTIRAS2_FRAMES } from "./videos/mentiras2/Mentiras2";
+import { Mentiras3Short, MENTIRAS3_FRAMES } from "./videos/mentiras3/Mentiras3";
 import { DinoSheet } from "./videos/meteoro/DinoSheet";
 import { MarcaBanner, MarcaPerfil, MarcaAgua } from "./videos/imortal/Marca";
 export const RemotionRoot: React.FC = () => (<>
@@ -68,6 +69,7 @@ export const RemotionRoot: React.FC = () => (<>
   <Composition id="ChuteCartoon" component={ChuteShort} durationInFrames={CHUTE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="MonstrosCartoon" component={MonstrosShort} durationInFrames={MONSTROS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Mentiras2Cartoon" component={Mentiras2Short} durationInFrames={MENTIRAS2_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Mentiras3Cartoon" component={Mentiras3Short} durationInFrames={MENTIRAS3_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="DinoSheet" component={DinoSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="MarcaBanner" component={MarcaBanner} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ canal: 0 }} />
   <Composition id="MarcaPerfil" component={MarcaPerfil} durationInFrames={1} fps={30} width={800} height={800} defaultProps={{ canal: 0 }} />
