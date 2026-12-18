@@ -11,6 +11,8 @@ import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage, OFFICE_SEATS, SEATS, SCREENS, doorOpen } from "./cast";
 import { FPS, SHOTS, camAt, ShotDef, V3, SX, OUTDOOR, LAVA_AT, PUDDLE_AT, TVS, LB, BK, ST, smooth, clamp01 } from "./story";
 
+/** real-world car heights (m): kp scales by height only, so one 1.5 m for all made vans/SUVs too short */
+const CAR_H: Record<string, number> = { taxi: 1.45, police: 1.5, sedan: 1.4, van: 1.95, suv: 1.75 };
 const KENNEY = ["tree_oak", "tree_default", "tree_detailed", "tree_fat", "tree_cone", "plant_bushLarge", "plant_bushDetailed", "plant_bush", "lantern", "stall-bench"];
 const KP = {
   furn: ["desk", "chairModernCushion", "chairCushion", "chairDesk", "books", "computerScreen", "computerKeyboard", "bookcaseClosed", "pottedPlant", "loungeSofa", "lampRoundFloor", "laptop"].map((n) => "furniture-kit/" + n),
@@ -314,8 +316,9 @@ export class World {
       flag(sx + 4.6, -11.5, 8);
       [["building-skyscraper-c", -14, 20], ["building-a", -4, 13], ["building-skyscraper-a", 7, 22], ["building-d", 17, 12]].forEach(([n, x, hh]) => kp(b, kit, CK + n, sx + (x as number), 0, -27, hh as number));
       for (const x of [-21, 21]) { kp(b, kit, IK + "building-a", sx + x, 0, -6, 6, x < 0 ? Math.PI / 2 : -Math.PI / 2); kp(b, kit, IK + "shipping-container-a", sx + x * 0.8, 0, 2, 2.6, Math.PI / 2); }
-      for (const x of [-9, -3, 3, 9]) kp(b, kit, RK + "construction-barrier", sx + x, 0, 6.5, 1.0);
-      for (const x of [-13, 13]) { kp(b, kit, RK + "light-square", sx + x, 0, -3, 6); kp(b, kit, CA + "police", sx + x * 0.75, 0, -8, 1.5, x < 0 ? 0.5 : -0.5); }
+      for (const x of [-3.6, -1.6, 1.6, 3.6]) kp(b, kit, RK + "construction-barrier", sx + x, 0, -12.2, 1.0); // behind the troop, in frame
+      for (const x of [-13, 13]) kp(b, kit, RK + "light-square", sx + x, 0, -3, 6);
+      for (const x of [-4.2, 4.2]) kp(b, kit, CA + "police", sx + x, 0, -10.5, CAR_H.police, x < 0 ? 0.5 : -0.5); // in frame behind the troop
       for (const [x, z, hh, n] of [[-12, -12, 6, "tree_fat"], [12, -12.5, 6.5, "tree_oak"], [-9, -13.5, 5, "tree_default"], [9.5, -13.8, 5.5, "tree_detailed"]] as const) prop(b, kit, n, sx + x, 0, z, hh);
       for (const x of [-7, -2.4, 2.4, 7]) box(col("#a8a290"), sx + x - 0.4, 0, -14.4, sx + x + 0.4, 0.5, -14.0);
     }
@@ -328,7 +331,7 @@ export class World {
       flag(sx - 4.5, -12.5, 7.5); flag(sx + 4.5, -12.5, 7.5);
       [["building-skyscraper-b", -10, 18], ["building-c", 2, 12], ["building-skyscraper-a", 12, 21]].forEach(([n, x, hh]) => kp(b, kit, CK + n, sx + (x as number), 0, -30, hh as number));
       for (const x of [-4, 0, 4]) kp(b, kit, RK + "construction-cone", sx + x, 0, 4, 0.9);
-      kp(b, kit, CA + "van", sx + 5, 0, -3, 1.6, 0.4); kp(b, kit, CA + "suv", sx - 5, 0, -3, 1.6, -0.4);
+      kp(b, kit, CA + "van", sx + 5, 0, -3, CAR_H.van, 0.4); kp(b, kit, CA + "suv", sx - 5, 0, -3, CAR_H.suv, -0.4);
       for (const [x, z, hh] of [[-7.5, -14.5, 5], [7.5, -14.5, 5.2]] as const) prop(b, kit, "tree_oak", sx + x, 0, z, hh);
     }
     // ======== STUDIO ========
@@ -366,8 +369,9 @@ export class World {
         box(metal, sx + x - 0.28, 0, z - 0.2, sx + x - 0.24, 0.37, z + 0.26); box(metal, sx + x + 0.24, 0, z - 0.2, sx + x + 0.28, 0.37, z + 0.26);
       });
       // lava stage: cars, barriers and light posts around the crowd
-      [["taxi", -11, 3, 0.6], ["police", 11, 5, -0.7], ["sedan", -12.5, 10, -0.3], ["van", 12, 12, 0.4], ["suv", -10, 16, 0.2], ["taxi", 9.5, 17, -0.2]].forEach(([n, x, z, yw]) => kp(b, kit, CA + n, sx + (x as number), 0, z as number, 1.5, yw as number));
-      for (let x = -9; x <= 9; x += 1.8) kp(b, kit, "racing-kit/barrierRed", sx + x, 0, 19, 0.9);
+      // behind the crowd (seats end at z 10.75) and inside the stage cameras' narrow frame; per-model heights
+      [["taxi", -4.5, 15, 0.6], ["police", 4.5, 14.5, -0.7], ["sedan", -8, 13, -0.3], ["van", 8, 13.5, 0.4], ["suv", 0, 17, 0.2]].forEach(([n, x, z, yw]) => kp(b, kit, CA + n, sx + (x as number), 0, z as number, CAR_H[n as string], yw as number));
+      for (let x = -9; x <= 9; x += 1.8) kp(b, kit, "racing-kit/barrierRed", sx + x, 0, 11.8, 0.9);
       for (const s2 of [-1, 1]) for (const z of [0, 7, 14]) { kp(b, kit, RK + "light-square", sx + s2 * 9.6, 0, z, 5, s2 * Math.PI / 2); kp(b, kit, "road-block-kit/pillar-long", sx + s2 * 8.6, 0, z + 3.5, 1.2); }
       [-26, -16, 16, 26].forEach((x) => kp(b, kit, CK + (Math.abs(x) > 20 ? "building-skyscraper-a" : "building-skyscraper-b"), sx + x, 0, -22, 22));
       // sound towers, side LED screens and flags (open-air stage)
