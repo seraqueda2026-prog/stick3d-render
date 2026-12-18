@@ -34,9 +34,11 @@ Dev sênior preguiçoso: a menor mudança que resolve a tarefa inteira.
 ## Regras de vídeo
 * Todo vídeo entrega folha_video.png: folha de contato com 12 a 16 frames-chave do vídeo final em grade, com o tempo (mm:ss) embaixo de cada um. Vai na pasta do vídeo e no zip.
 * O elenco (DADO, PIPA, MÃE, BETO, VÓ, TUTA) não é obrigatório: crie personagens novos livremente, no mesmo estilo visual, sem avisar o usuário.
-* Render final em 720x1280 (scale 0.6666666666666666), padrão pedido pelo usuário para economizar. Nunca 2K.
+* PADRÃO FIXO (pedido do usuário): todo vídeo novo usa a skill cartoon-3d-short (mundo 3D pintado, composição MonstrosCartoon como modelo), entrega em 2K 1440x2560 (scale 1.3333333333333333, crf 16), render no GitHub com o máximo de máquinas, legenda no formato antigo (palavra falada amarela #ffd23a, resto branco). O estilo antigo (stick, 720x1280) só se o usuário pedir.
 * Narração: ElevenLabs, voz Will (Deep, Smooth and Affectionate), voice_id CstacWqMhJQlnfLPxRG4 (não bIHbv24MWmeRgasZH58o, que é outro Will em inglês), modelo Eleven v4, stability 0.5, similarity 0.75, style 0.
 * Gerar SEMPRE uma única versão da narração (generations_count=1 no conector ElevenLabs; uma chamada na API). Nunca gerar variações.
 * Se a API direta der 401, a voz pode vir pelo conector ElevenLabs (creative_generate_speech, eleven_v4); o mp3 é baixado de elevenlabsusercontent.com.
 
-* Todo vídeo entrega também: capa.png (vertical 720x1280, um frame forte do vídeo com o título grande legível, mesmo estilo do vídeo), titulo.txt (curto, gancho, PT-BR), descricao.txt (PT-BR, 3–6 linhas + hashtags principais), tags.txt (exatamente 400 tags PT-BR/EN relacionadas ao tema, únicas, sem repetir, separadas por vírgula, uma linha). Tudo vai no zip junto com os outros arquivos e é enviado ao usuário.
+* Todo vídeo entrega também: capa.png (vertical 720x1280, um frame forte do vídeo com o título grande legível, mesmo estilo do vídeo), titulo.txt (curto, gancho, PT-BR), descricao.txt (PT-BR, 3–6 linhas + hashtags principais), tags.txt: apenas 200 caracteres no total (não 200 tags), uma linha, tags separadas por vírgula, sem repetir. Tudo vai no zip junto com os outros arquivos e é enviado ao usuário.
+
+* Todo vídeo entregue em zip deve conter também um documento (prompt_thumb.md) com um prompt pronto para gerar a capa/thumbnail do vídeo, em PT-BR e EN, no estilo das thumbs do canal (personagem de cabeça branca com gorro amarelo, texto grande amarelo/branco com contorno preto grosso), relacionado ao conteúdo do vídeo. Não gerar a imagem da capa: entregar só o prompt.
